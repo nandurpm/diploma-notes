@@ -39,6 +39,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Detect changed lesson pages
         id: changed
@@ -159,14 +160,19 @@ jobs:
             exit 1
           fi
 
+      - name: Stop local lesson server
+        if: steps.changed.outputs.has_changes == 'true'
+        run: kill "$(cat /tmp/poly-pmna-http.pid)"
+
+      # The source repository's read-only GITHUB_TOKEN is not the archive credential.
       - name: Check out the canonical PDF repository
         if: steps.changed.outputs.has_changes == 'true'
-        env:
-          PDF_REPO_TOKEN: ${{ secrets.PDF_ARCHIVE_REPO_TOKEN }}
-        run: |
-          set -euo pipefail
-          rm -rf /tmp/poly-pmna-pdf-repo
-          git clone --depth=1 "https://x-access-token:${PDF_REPO_TOKEN}@github.com/${PDF_REPO}.git" /tmp/poly-pmna-pdf-repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ env.PDF_REPO }}
+          token: ${{ secrets.PDF_ARCHIVE_REPO_TOKEN }}
+          ref: main
+          path: .pdf-archive
 
       - name: Copy PDFs into canonical notes paths
         if: steps.changed.outputs.has_changes == 'true'
@@ -174,7 +180,7 @@ jobs:
         run: |
           set -euo pipefail
           output=/tmp/poly-pmna-generated-pdfs
-          repo=/tmp/poly-pmna-pdf-repo
+          repo="$GITHUB_WORKSPACE/.pdf-archive"
           for revision in 2021 2026; do
             while IFS= read -r -d '' pdf; do
               code="$(basename "$pdf" .pdf)"
@@ -198,7 +204,7 @@ jobs:
             fi
           done
           python3 tools/merge_pdf_manifests.py \
-            --pdf-repo-root /tmp/poly-pmna-pdf-repo \
+            --pdf-repo-root "$GITHUB_WORKSPACE/.pdf-archive" \
             --generated-root /tmp/poly-pmna-generated-pdfs \
             --source-commit "$GITHUB_SHA" \
             --pdf-base-url "$PDF_BASE_URL" \
@@ -210,7 +216,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd /tmp/poly-pmna-pdf-repo
+          cd "$GITHUB_WORKSPACE/.pdf-archive"
           for revision in 2021 2026; do
             manifest="manifests/notes-${revision}.json"
             if [[ -f "$manifest" ]]; then
