@@ -32,6 +32,8 @@
 (() => {
   "use strict";
   const LESSON_RUNTIME_VERSION = "20260819-ask-context1";
+  // Do not offer or auto-print notes for a course that is still under review.
+  if (document.documentElement.hasAttribute("data-lesson-under-review")) return;
 
   /* =========================================================
      PAGE DETECTION AND CONSTANTS
