@@ -15,6 +15,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from rev2026_lesson_holds import HELD_CODES
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/data/ask-poly-knowledge.json"
 EXTRA_FACTS_FILE = ROOT / "assets/data/ask-poly-extra-facts.json"
@@ -284,11 +286,13 @@ def availability(revision: str, code: str) -> dict[str, Any]:
         ]
         lesson_url = f"/lessons/lessons-{code}.html"
         notes_url = next(("/" + path.relative_to(ROOT).as_posix() for path in notes_candidates if path.exists()), f"/notes/downloadable-notes-{code}.pdf")
-    notes_exists = any(path.exists() and path.stat().st_size > 0 for path in notes_candidates)
+    held = revision == "2026" and code in HELD_CODES
+    lesson_exists = lesson.exists() and not held
+    notes_exists = not held and any(path.exists() and path.stat().st_size > 0 for path in notes_candidates)
     return {
-        "lessonAvailable": lesson.exists(),
+        "lessonAvailable": lesson_exists,
         "notesAvailable": notes_exists,
-        "lessonUrl": lesson_url if lesson.exists() else "",
+        "lessonUrl": lesson_url if lesson_exists else "",
         "notesUrl": notes_url if notes_exists else "",
     }
 
@@ -412,7 +416,8 @@ def revision_2021_programmes(pages: list[dict[str, Any]]) -> list[dict[str, Any]
 
 
 def main() -> int:
-    pages = [record for path in public_html_files() if (record := html_page_record(path))]
+    excluded = {f"/revision-2026-content/lessons/lessons-{code}.html" for code in HELD_CODES}
+    pages = [record for path in public_html_files() if (record := html_page_record(path)) and record["url"] not in excluded]
     subjects = build_subjects(pages)
     programmes_2026 = revision_2026_programmes()
     programmes_2021 = revision_2021_programmes(pages)
@@ -477,7 +482,7 @@ def main() -> int:
             },
             {
                 "question": "Why is View Lessons unavailable?",
-                "answer": "The button is available only when the lesson HTML exists in the correct revision-specific folder. Revision 2026 content is never borrowed from Revision 2021.",
+                "answer": "The button is available only when the lesson is available for that subject and revision. Revision 2026 content is never borrowed from Revision 2021.",
             },
             {
                 "question": "Why is Download Notes unavailable?",
