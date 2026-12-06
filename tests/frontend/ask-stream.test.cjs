@@ -64,11 +64,11 @@ for (const stopped of [false,true]) {
   test(`${stopped?'stopped':'interrupted'} answer is saved instead of offline replacement`,async()=>{
     const saved=[];let renders=0;
     const scope=vm.createContext({window:{AskPolyOffline:{answer(){throw new Error('Offline fallback must not replace streamed text');}}},
-      waiting:false,pendingMessages:[],MAX_QUEUE:8,MAX_HISTORY:6,activeChatId:'chat',stopRequested:stopped,
+      waiting:false,pendingMessages:[],MAX_QUEUE:8,MAX_HISTORY:6,activeChatId:'chat',stopRequested:false,
       els:{input:{value:'',focus(){}}},autoResize(){},setWaiting(){},addTyping(){},removeTyping(){},removeStreamingAnswer(){},
       async addMessage(role,content,meta){saved.push({role,content,meta});},async updateChatTitleFromMessage(){},async renderMessages(){},async renderChats(){},
       shouldSearchWebsite:()=>false,async getMessages(){return saved;},updateStreamingAnswer(){},updateQueueControl(){},async renderAll(){renders++;},
-      async callAI(_message,_history,_context,onDelta){onDelta('The answer already received.');throw new Error('Interrupted');},console
+      async callAI(_message,_history,_context,onDelta){onDelta('The answer already received.');scope.stopRequested=stopped;throw new Error('Interrupted');},console
     });
     vm.runInContext(source.slice(source.indexOf('  async function sendMessage('),source.indexOf('  function autoResize(')),scope);
     await scope.sendMessage('Write an essay');
