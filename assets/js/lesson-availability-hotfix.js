@@ -4,10 +4,11 @@
   if (window.__polyCanonicalPdfResolver) return;
   window.__polyCanonicalPdfResolver = true;
 
+  const REV2026_HELD = new Set(["3131", "3133", "3134"]);
   const cache = new Map();
   const checking = new WeakSet();
   const SITTTR_BASE = "https://sitttrkerala.ac.in/index.php";
-  const VALIDATION_VERSION = "20260910-local-catalogue2";
+  const VALIDATION_VERSION = "20261206-course-holds1";
 
   const root = () => {
     const depth = location.pathname.replace(/\/[^/]*$/, "").split("/").filter(Boolean).length;
@@ -226,6 +227,17 @@
 
     try {
       const qp = normalizeQuestionPaperLink(card, row, code, revision);
+      if (revision === "REV2026" && REV2026_HELD.has(code)) {
+        configureOfficialLink(row.querySelector(".action.syllabus"),
+          SITTTR_BASE + "?r=site%2Fdiploma-syllabus&scheme=REV2026",
+          "Syllabus index", "A verified course-specific syllabus is not currently available");
+        card.dataset.lessonAvailable = card.dataset.notesAvailable = "false";
+        card.dataset.lessonHref = card.dataset.notesHref = "";
+        ensureUnavailable(row, qp);
+        row.querySelector(".lessons-status").textContent = "Lesson under review";
+        row.querySelector(".notes-status").textContent = "Notes under review";
+        return;
+      }
       const lessonHref = lessonUrlFor(code, revision);
       const notesHref = await notesUrlFor(code, revision);
       const printHref = lessonUrlFor(code, revision, true);

@@ -4,7 +4,7 @@
 
   if (!/\/ask-poly(?:-v2)?(?:\.html)?\/?$/i.test(location.pathname)) return;
 
-  const KNOWLEDGE_VERSION = "2026-09-sitttr-qp-index1";
+  const KNOWLEDGE_VERSION = "20261206-course-holds1";
   const MAX_CONTEXT_CHARS = 14000;
   const CONTEXT_BUDGETS = Object.freeze({
     lesson: 14000,
@@ -17,6 +17,14 @@
     general: 3500
   });
   let knowledgePromise = null;
+  // Match the authoring hold even while clients still have an older generated index.
+  const HELD_REV26 = new Set(["3131", "3133", "3134"]);
+  const syllabusIndex = "https://www.sitttrkerala.ac.in/index.php?r=site%2Fdiploma-syllabus&scheme=REV2026";
+  const heldSubject = item => String(item.revision) === "2026" && HELD_REV26.has(String(item.code));
+  const heldPage = item => {
+    const match = String(item.url).match(/\/revision-2026-content\/lessons\/lessons-(\d+)\.html(?:[?#]|$)/);
+    return Boolean(match && HELD_REV26.has(match[1]));
+  };
 
   function updateVisibleStatus(text, title = "") {
     const status = document.getElementById("chatStatus");
@@ -181,7 +189,7 @@
       ? `\n  - Official detail source: ${link("Source", detail.sourceUrl || subject.syllabusUrl)}\n  - Verified unit-level syllabus:\n  ${detailLines}`
       : "";
 
-    return `- ${revision} ${subject.code} — ${subject.name}\n  - Dept: ${link(department, subject.departmentUrl)}\n  - Sem: ${semester} | ${subject.type || "Course"}\n  - Resources: ${link("Syllabus", subject.syllabusUrl)}, ${link("Sample Paper", subject.questionPaperUrl)}, ${availability}${syllabusDetail}`;
+    return `- ${revision} ${subject.code} — ${subject.name}\n  - Dept: ${link(department, subject.departmentUrl)}\n  - Sem: ${semester} | ${subject.type || "Course"}\n  - Resources: ${link(subject.syllabusIsIndex ? "Syllabus index" : "Syllabus", subject.syllabusUrl)}, ${link("Sample Paper", subject.questionPaperUrl)}, ${availability}${syllabusDetail}`;
   }
 
   function buildContext(data, matches, intent = "generalWebsite", query = "") {
@@ -239,7 +247,7 @@
     }
     if (matches.subjects.length) {
       const lines = matches.subjects.slice(0, 6).map(({ item }) => {
-        const resources = [internalLink("Department", item.departmentUrl), internalLink("Syllabus", item.syllabusUrl), internalLink("Sample paper", item.questionPaperUrl)];
+        const resources = [internalLink("Department", item.departmentUrl), internalLink(item.syllabusIsIndex ? "Syllabus index" : "Syllabus", item.syllabusUrl), internalLink("Sample paper", item.questionPaperUrl)];
         if (item.lessonAvailable) resources.push(internalLink("Lesson", item.lessonUrl));
         if (item.notesAvailable) resources.push(internalLink("Notes", item.notesUrl));
         return `- **REV${item.revision} ${item.code} — ${item.name}**\n  ${item.department} · ${item.semester} · ${resources.join(" · ")}`;
@@ -278,12 +286,27 @@
     const data = await loadKnowledge();
     if (!data || !String(query || "").trim()) return null;
 
+    const revision = detectedRevision(query);
+    const courseQuery = String(query).replace(/\b(?:rev(?:ision)?|scheme)\s*(2015|2021|2026)\b/i, " ")
+      .replace(/^(2015|2021|2026)\s+(?=[1-6]\d{3,4}[a-z]?\b)/i, "");
+    const codes = detectedCodes(courseQuery);
+    const scopedSubjects = (data.subjects || []).filter(item =>
+      (!revision || String(item.revision) === revision) &&
+      (!codes.length || codes.includes(String(item.code).toUpperCase()))
+    ).map(item => heldSubject(item) ? { ...item, lessonAvailable: false, notesAvailable: false,
+      lessonUrl: "", notesUrl: "", syllabusUrl: syllabusIndex, syllabusDetails: null, syllabusIsIndex: true } : item);
+    const scopedPages = (data.pages || []).filter(item => {
+      if (heldPage(item)) return false;
+      const lessonRevision = String(item.category).match(/^revision-(2021|2026)-lesson$/)?.[1];
+      return !lessonRevision || ((!revision || lessonRevision === revision) &&
+        (!codes.length || codes.includes(String(item.lessonCode || "").toUpperCase())));
+    });
     const matches = {
       facts: rank(data.siteFacts, (q, item) => textScore(q, `${item.topic} ${item.fact}`), query, 4),
       faq: rank(data.faq, (q, item) => textScore(q, `${item.question} ${item.answer}`), query, 3),
       programmes: rank(data.programmes, programmeScore, query, 5),
-      subjects: rank(data.subjects, subjectScore, query, 10),
-      pages: rank(data.pages, pageScore, query, 6)
+      subjects: rank(scopedSubjects, subjectScore, query, 10),
+      pages: rank(scopedPages, pageScore, query, 6)
     };
 
     const matchCount = Object.values(matches).reduce((total, group) => total + group.length, 0);

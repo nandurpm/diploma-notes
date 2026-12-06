@@ -8,6 +8,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from rev2026_lesson_holds import HELD_CODES
+
 DATA = Path("assets/data/revision-2026-subjects.json")
 REGISTRY = Path("assets/data/revision-2026-programmes.json")
 OUT = Path("revision-2026")
@@ -90,7 +92,7 @@ def navigation() -> str:
 
 
 def footer() -> str:
-    return f'''<footer class="footer" data-site-footer></footer><script src="/assets/js/main.js?v={VERSION}" defer></script><script src="/assets/js/revision-2026-browser.js?v={VERSION}" defer></script><script src="/assets/js/lesson-availability-hotfix.js?v=20260812-revision-tag-normalization1" defer></script><script src="/assets/js/fixed-site-header.js?v={VERSION}" defer></script>'''
+    return f'''<footer class="footer" data-site-footer></footer><script src="/assets/js/main.js?v={VERSION}" defer></script><script src="/assets/js/revision-2026-browser.js?v={VERSION}" defer></script><script src="/assets/js/lesson-availability-hotfix.js?v=20261206-course-holds1" defer></script><script src="/assets/js/fixed-site-header.js?v={VERSION}" defer></script>'''
 
 
 def subject_card(programme: dict[str, object], row: dict[str, object]) -> str:
@@ -100,8 +102,11 @@ def subject_card(programme: dict[str, object], row: dict[str, object]) -> str:
     subject_type = str(row.get("type", "Course")).strip() or "Course"
     lesson_url = f"/revision-2026-content/lessons/lessons-{esc(code)}.html"
     notes_url = f"/revision-2026-content/notes/downloadable-notes-{esc(code)}.pdf"
-    lesson_ok = lesson_file(code).exists()
-    notes_ok = valid_notes(code)
+    held = code in HELD_CODES
+    lesson_ok = not held and lesson_file(code).exists()
+    notes_ok = not held and valid_notes(code)
+    if held:
+        lesson_url = notes_url = ""
     syllabus_unavailable = bool(row.get("syllabusUnavailable"))
     syllabus_url = "" if syllabus_unavailable else (str(row.get("syllabusUrl", "")).strip() or (
         "https://www.sitttrkerala.ac.in/index.php?"
@@ -109,6 +114,8 @@ def subject_card(programme: dict[str, object], row: dict[str, object]) -> str:
     ))
     syllabus_message = f"Official syllabus is not published for Revision 2026 course {code}."
     syllabus_action = (
+        f'<a class="action syllabus" href="{esc(SYLLABUS_INDEX)}">Syllabus index</a>'
+        if held else
         f'<a class="action syllabus" href="{esc(syllabus_url)}" target="_blank" rel="noopener noreferrer">Open Syllabus</a>'
         if syllabus_url else
         f'<button class="action syllabus" type="button" data-syllabus-unavailable="true" aria-label="{esc(syllabus_message)}" title="{esc(syllabus_message)}" onclick="window.alert(this.title)">Open Syllabus</button>'
@@ -124,8 +131,10 @@ def subject_card(programme: dict[str, object], row: dict[str, object]) -> str:
         download_attrs = " download" if notes_ok else ' target="_blank" rel="noopener noreferrer"'
         notes_action = f'<a class="action download" href="{download_href}"{download_attrs}>Download Notes</a>'
     else:
-        lesson_action = '<span class="availability-label lessons-status" aria-disabled="true">Lessons unavailable</span>'
-        notes_action = '<span class="availability-label notes-status" aria-disabled="true">Notes unavailable</span>'
+        lesson_label = "Lesson under review" if held else "Lessons unavailable"
+        notes_label = "Notes under review" if held else "Notes unavailable"
+        lesson_action = f'<span class="availability-label lessons-status" aria-disabled="true">{lesson_label}</span>'
+        notes_action = f'<span class="availability-label notes-status" aria-disabled="true">{notes_label}</span>'
 
     search_text = " ".join(
         [code, name, str(programme["name"]), semester, subject_type]
