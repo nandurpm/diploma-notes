@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from rev2026_lesson_holds import HELD_CODES
+
 ROOT = Path(__file__).resolve().parents[1]
 BROWSER_TARGET = ROOT / "assets/js/subject-browser.js"
 MANIFEST_TARGET = ROOT / "assets/js/asset-manifest.js"
@@ -145,7 +147,7 @@ def collect_manifests() -> dict[str, list[str]]:
     return {
         "LESSON_CODES": lesson_manifests["LESSON_CODES"],
         "NOTES_CODES": [],
-        "REV2026_LESSON_CODES": lesson_manifests["REV2026_LESSON_CODES"],
+        "REV2026_LESSON_CODES": [code for code in lesson_manifests["REV2026_LESSON_CODES"] if code not in HELD_CODES],
         "REV2026_NOTES_CODES": [],
     }
 

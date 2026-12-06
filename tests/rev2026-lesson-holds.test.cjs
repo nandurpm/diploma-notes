@@ -70,6 +70,12 @@ test("old bookmarks and print URLs for wrong source files show a review notice",
     const source = read(href(code).slice(1));
     assert(source.includes("<h1>"+title+"</h1>"));
     assert.match(source,/under review/);
-    assert.doesNotMatch(source, /<script|window\.print|Computer Organisation|Digital Computer Fundamentals/);
+    assert.match(source, /data-lesson-under-review/);
+    assert.doesNotMatch(source, /window\.print|Computer Organisation|Digital Computer Fundamentals/);
+    const context = vm.createContext({
+      document: {documentElement:{hasAttribute:name => name === "data-lesson-under-review"}},
+      location: {pathname:href(code),search:"?autoPrintNotes=1"},
+    });
+    assert.doesNotThrow(() => vm.runInContext(read("assets/js/lesson-navigation-fix.js"),context));
   }
 });

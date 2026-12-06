@@ -32,6 +32,8 @@
 (() => {
   "use strict";
   const LESSON_RUNTIME_VERSION = "20260819-ask-context1";
+  // A held course has a review notice, not printable lesson content.
+  if (document.documentElement.hasAttribute("data-lesson-under-review")) return;
 
   /* =========================================================
      PAGE DETECTION AND CONSTANTS
