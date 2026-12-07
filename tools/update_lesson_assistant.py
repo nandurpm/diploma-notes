@@ -13,6 +13,7 @@ LESSON_DIRS = (
 LESSON_CSS = ROOT / "assets" / "css" / "lesson-page-fix.css"
 LESSON_STANDARD_SCRIPT = '<script src="/assets/js/lesson-navigation-fix.js?v=20260819-ask-context1" defer></script>'
 STANDARD_MARKER = "Shared full-screen lesson standard"
+LESSON_UNDER_REVIEW_RE = re.compile(r"<html\b[^>]*\sdata-lesson-under-review(?=[\s=>])", re.I)
 CHROME_MARKER = "Full-screen lesson chrome suppression"
 CHROME_RULE = f"""
 
@@ -35,12 +36,15 @@ LESSON_STANDARD_MARKER_RE = re.compile(r"\s*<!--\s*Shared full-screen lesson sta
 
 def update_page(path: Path) -> bool:
     source = path.read_text(encoding="utf-8")
+    script = LESSON_STANDARD_SCRIPT
+    if LESSON_UNDER_REVIEW_RE.search(source):
+        script = script.replace("20260819-ask-context1", "20260819-ask-context1-review1")
     updated = LESSON_STANDARD_MARKER_RE.sub("\n", LESSON_STANDARD_TAG_RE.sub("", source))
-    snippet = f"\n  <!-- {STANDARD_MARKER} -->\n  {LESSON_STANDARD_SCRIPT}\n"
+    snippet = f"\n  <!-- {STANDARD_MARKER} -->\n  {script}\n"
     if "</body>" in updated:
         updated = updated.replace("</body>", f"{snippet}</body>", 1)
     else:
-        updated = f"{updated.rstrip()}\n<!-- {STANDARD_MARKER} -->\n{LESSON_STANDARD_SCRIPT}\n"
+        updated = f"{updated.rstrip()}\n<!-- {STANDARD_MARKER} -->\n{script}\n"
 
     if updated == source:
         return False

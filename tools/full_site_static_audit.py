@@ -19,7 +19,8 @@ Checks:
  2. Duplicate DOM ids per document.
  3. Metadata policy: exactly one absolute canonical on indexable documents;
     noindex+no-canonical on utility (404/offline), parameterized views
-    (revision-202*/department-view.html); fragments exempt; canonical URLs
+    (revision-202*/department-view.html), and explicitly held Revision 2026
+    lessons; fragments exempt; canonical URLs
     must not carry query strings.
  4. Heading policy: exactly one H1 per genuine document.
  5. SITTTR policy: the per-course diploma-modelqp-courses-show route is
@@ -35,6 +36,9 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from html.parser import HTMLParser
+
+from rev2026_lesson_holds import HELD_CODES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"node_modules", ".git", ".claude", "reports", "maintenance", "docs"}
@@ -71,7 +75,33 @@ def iter_html():
                 yield os.path.join(dirpath, fn)
 
 
+HELD_LESSON_PATHS = frozenset(
+    f"revision-2026-content/lessons/lessons-{code}.html" for code in HELD_CODES
+)
+HOLD_MARKER = "data-lesson-under-review"
+
+
+class HoldMetadata(HTMLParser):
+    """Read actual attributes, including reordered and single-quoted attributes."""
+
+    def __init__(self, raw):
+        super().__init__()
+        self.marker = self.canonical = self.noindex = False
+        self.feed(raw)
+
+    def handle_starttag(self, tag, attributes):
+        attrs = {name: value or "" for name, value in attributes}
+        if tag == "html":
+            self.marker = HOLD_MARKER in attrs
+        elif tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonical = True
+        elif tag == "meta" and attrs.get("name", "").lower() == "robots":
+            self.noindex |= "noindex" in re.split(r"[\s,]+", attrs.get("content", "").lower())
+
+
 def classify(rel):
+    if rel in HELD_LESSON_PATHS:
+        return "held lesson"
     parts = rel.split("/")
     if rel == "404.html" or parts[-1] == "offline.html":
         return "utility"
@@ -133,10 +163,12 @@ for page in iter_html():
         dup_ids[rel] = dupes
 
     if not is_document(raw):
+        if rel in HELD_LESSON_PATHS:
+            meta_issues.append((rel, "held lesson must be an HTML document"))
         fragments += 1
         continue
     kind = classify(rel)
-    if kind == "document":
+    if kind in {"document", "held lesson"}:
         docs += 1
     elif kind == "view":
         views += 1
@@ -146,19 +178,31 @@ for page in iter_html():
     # metadata policy
     canons = CANON_HREF_RE.findall(head)
     has_noindex = bool(NOINDEX_RE.search(head))
-    if kind == "document":
+    hold_meta = HoldMetadata(head) if kind == "held lesson" or HOLD_MARKER in head.lower() else None
+    if hold_meta and hold_meta.marker and kind != "held lesson":
+        meta_issues.append((rel, "unexpected held lesson marker"))
+    if kind == "held lesson":
+        if not hold_meta.marker:
+            meta_issues.append((rel, "held lesson missing root hold marker"))
+        if hold_meta.canonical:
+            meta_issues.append((rel, "held lesson must not carry a canonical"))
+        if not hold_meta.noindex:
+            meta_issues.append((rel, "held lesson missing robots noindex"))
+    elif kind == "document":
         if len(canons) != 1:
             meta_issues.append((rel, f"canonical count={len(canons)}"))
         elif "?" in canons[0] or not canons[0].startswith(ORIGIN):
             meta_issues.append((rel, f"canonical not clean/absolute: {canons[0][:80]}"))
-        n_h1 = len(H1_RE.findall(SCRIPT_SPAN_RE.sub("", raw)))
-        if n_h1 != 1:
-            h1_issues.append((rel, f"h1 count={n_h1}"))
     else:  # utility / view
         if canons:
             meta_issues.append((rel, f"{kind} must not carry a canonical"))
         if not has_noindex:
             meta_issues.append((rel, f"{kind} missing robots noindex"))
+
+    if kind in {"document", "held lesson"}:
+        n_h1 = len(H1_RE.findall(noscript))
+        if n_h1 != 1:
+            h1_issues.append((rel, f"h1 count={n_h1}"))
 
     # reference resolution (static DOM only; runtime-built refs inside
     # <script> are not statically resolvable and are skipped by design)
