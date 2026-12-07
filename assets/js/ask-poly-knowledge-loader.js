@@ -4,7 +4,7 @@
 
   if (!/\/ask-poly(?:-v2)?(?:\.html)?\/?$/i.test(location.pathname)) return;
 
-  const KNOWLEDGE_VERSION = "20261206-course-holds1";
+  const KNOWLEDGE_VERSION = "20261207-compact-revision1";
   const MAX_CONTEXT_CHARS = 14000;
   const CONTEXT_BUDGETS = Object.freeze({
     lesson: 14000,
@@ -49,7 +49,7 @@
   }
 
   function detectedRevision(query) {
-    const match = normalize(query).match(/\b(2015|2021|2026)\b/);
+    const match = normalize(query).match(/\b(?:(?:rev(?:ision)?|scheme)\s*)?(2015|2021|2026)\b/);
     return match?.[1] || "";
   }
 
@@ -287,7 +287,7 @@
     if (!data || !String(query || "").trim()) return null;
 
     const revision = detectedRevision(query);
-    const courseQuery = String(query).replace(/\b(?:rev(?:ision)?|scheme)\s*(2015|2021|2026)\b/i, " ")
+    const courseQuery = normalize(query).replace(/\b(?:rev(?:ision)?|scheme)\s*(2015|2021|2026)\b/i, " ")
       .replace(/^(2015|2021|2026)\s+(?=[1-6]\d{3,4}[a-z]?\b)/i, "");
     const codes = detectedCodes(courseQuery);
     const scopedSubjects = (data.subjects || []).filter(item =>

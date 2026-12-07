@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="poly-lesson-page revision-2021-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent Kerala Polytechnic Revision 2021 study guide for 5043E: cellular networks, Wi-Fi and LTE, optical fibre, and fibre to the home.">
+<meta name="course-code" content="5043E">
+<meta name="course-title" content="Telecommunication Networks">
+<meta name="curriculum" content="REV2021">
+<meta name="theme-color" content="#102c54">
+<title>5043E — Telecommunication Networks | REV2021 | POLY PMNA</title>
+<link rel="canonical" href="https://polypmna.dpdns.org/lessons/lessons-5043E.html">
+<style>
+:root{color-scheme:light;--ink:#112746;--muted:#425975;--line:#c9d6e7;--panel:#edf4ff;--blue:#094684;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#e9f0f9;color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+.lesson-shell{max-width:73rem;margin:auto;background:var(--white)}.cover{padding:clamp(1.6rem,5vw,4rem);background:#102c54;color:#fff}
+.cover p{max-width:65ch}.kicker,.eyebrow{font-size:.86rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{line-height:1.22;margin:0 0 .65em;overflow-wrap:anywhere}h1{font-size:clamp(2rem,6vw,3.5rem)}h2{font-size:clamp(1.45rem,4vw,2.05rem)}h3{font-size:1.15rem;margin-top:1.4rem}
+main>section,footer{padding:clamp(1.1rem,4vw,2.9rem);border-bottom:1px solid var(--line)}p,li{max-width:75ch}a{color:var(--blue)}a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid #b34a00;outline-offset:4px}
+.jump-menu{display:flex;flex-wrap:wrap;gap:.42rem;padding:1rem clamp(1.1rem,4vw,2.9rem);border-bottom:1px solid var(--line)}.jump-menu a{padding:.45rem .66rem;border:1px solid var(--line);border-radius:6px}
+.callout,details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}summary{cursor:pointer;font-weight:700}.meta,.eyebrow{color:var(--muted)}.cover .meta{color:#d8e8ff}
+pre{margin:1rem 0;padding:.85rem;background:#102842;color:#f8fbff;border-radius:8px;overflow:auto;max-width:100%;font: .91rem/1.55 ui-monospace,monospace}code{font-family:ui-monospace,monospace}p code,li code{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid var(--line);padding:.5rem;text-align:left;overflow-wrap:anywhere;vertical-align:top}th{background:var(--panel)}
+.skip{position:absolute;left:1rem;top:-5rem;background:#fff;padding:.55rem;z-index:2}.skip:focus{top:1rem}
+@media print{.no-print{display:none}body{background:#fff}.cover,pre{background:#fff;color:#000;border:1px solid #777}.cover .meta{color:#000}.jump-menu,.skip{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}section,details{break-inside:auto}}
+</style>
+<script type="application/ld+json" data-poly-structured-data>{"@context":"https://schema.org","@type":"LearningResource","name":"5043E Telecommunication Networks","inLanguage":"en","educationalLevel":"Diploma, Semester 5","url":"https://polypmna.dpdns.org/lessons/lessons-5043E.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to lesson</a>
+<div class="lesson-shell">
+<header class="cover">
+<p class="kicker">POLY PMNA · Kerala Diploma · Revision 2021</p>
+<h1>Telecommunication Networks</h1>
+<p class="meta">5043E · Semester 5 · Theory elective · 4 credits · 60 periods</p>
+<p>Follow a student’s connection from a cellular call on the road to a home Wi-Fi router and the fibre carrying traffic beyond it. Then design a small example fibre access network on paper.</p>
+</header>
+<nav class="jump-menu" aria-label="Lesson sections">
+<a href="#module-1">1. Early cellular networks</a><a href="#module-2">2. Wi-Fi, Bluetooth and LTE</a><a href="#module-3">3. Optical fibre</a><a href="#module-4">4. FTTH and optical wireless</a><a href="#review">Review</a><a href="#sources">Sources</a>
+</nav>
+<main id="main-content" tabindex="-1">
+<section id="module-1" class="module" aria-labelledby="m1-title">
+<p class="eyebrow">Module I · 18 periods</p>
+<h2 id="m1-title">How cellular networks share spectrum and support movement</h2>
+<h3>Propagation and channel capacity</h3>
+<p>A radio wave weakens with distance. Buildings can block, reflect and scatter it; copies of one signal can arrive by several paths and interfere. In comparable outdoor conditions a lower band often covers farther or enters buildings better than a higher band. The actual result also depends on antennas, terrain, bandwidth, transmit power and local interference.</p>
+<div class="callout" id="capacity-example">
+<p><strong>Worked example · Shannon–Hartley bound.</strong> For an ideal additive white Gaussian noise channel, <code>C = B log₂(1 + S/N)</code>. Use B in hertz and a dimensionless signal-to-noise ratio. If <code>B = 5 MHz</code> and <code>S/N = 15</code> (approximately 11.76 dB), <code>C = 5 × 10⁶ × 4 = 20 Mbit/s</code>. This is the theoretical maximum for that model, not the application speed or a guaranteed network rate.</p>
+</div>
+<h3>Cells, frequency reuse, and mobility</h3>
+<p>A cell is a coverage area served by a base station or sector. Reusing spectrum in sufficiently separated or otherwise interference-managed cells raises area capacity without creating new spectrum. An ideal hexagonal diagram helps explain reuse; it does not predict real coverage. A larger reuse separation reduces co-channel interference but can leave fewer distinct channels per cell in a traditional fixed plan.</p>
+<p>When a phone is idle it can register or update its location as it moves. For an incoming call, the network can page it, establish the radio connection, and route the call. When a connected phone moves, measurements can support a handover to another cell so the session continues. Power control adjusts transmit power to help maintain link quality without creating unnecessary interference; simply transmitting at maximum power can hurt other users and drain the battery.</p>
+<table><caption>Ways several users share the radio system</caption><thead><tr><th scope="col">Method</th><th scope="col">What separates users?</th></tr></thead><tbody>
+<tr><th scope="row">FDMA</th><td>Different carrier frequency bands at the same time.</td></tr>
+<tr><th scope="row">TDMA</th><td>Different time slots on a common carrier.</td></tr>
+<tr><th scope="row">SSMA</th><td>Spread-spectrum multiple access; for example, direct-sequence CDMA distinguishes users by their codes when signals overlap in time and band.</td></tr>
+<tr><th scope="row">SDMA</th><td>Different spatial directions or spatial streams, with antennas and signal processing that separate them.</td></tr>
+</tbody></table>
+<h3>From analogue voice to UMTS</h3>
+<p><strong>1G</strong> carried analogue cellular voice. <strong>2G GSM</strong> digitized the radio link, combining different carrier channels with time slots. In a simplified GSM network, the handset connects to a base transceiver station (BTS); a base station controller manages radio resources, and a mobile switching centre handles circuit-switched calls with subscriber and location records elsewhere in the core.</p>
+<p><strong>GPRS</strong> added packet data to GSM, assigning radio resources as needed rather than holding a voice circuit for an entire data session. <strong>EDGE</strong> increased data efficiency, for example with higher-order modulation where radio conditions allowed. <strong>UMTS</strong> is a 3G family; its commonly studied UTRA FDD mode uses wideband CDMA. Do not equate an upgrade in modulation or packet support with replacing the entire network.</p>
+<details><summary>Quick check: competing call handover and interference</summary><p>If a moving phone’s serving signal becomes weak and a neighbour becomes suitable, a connection handover can maintain the call. Increasing serving-cell power is not always the right answer: it changes interference, and the handset still needs a working uplink.</p></details>
+</section>
+<section id="module-2" class="module" aria-labelledby="m2-title">
+<p class="eyebrow">Module II · 14 periods + 1 test period</p>
+<h2 id="m2-title">Wi-Fi, Bluetooth, LTE and later mobile systems</h2>
+<h3>Distinguish Wi-Fi and Bluetooth by their job</h3>
+<p>An IEEE 802.11 wireless LAN uses stations and often an access point to connect a local network. Channel conditions and contention matter. Common headline PHY maxima under suitable configuration include <strong>11 Mbit/s for 802.11b</strong> and <strong>54 Mbit/s for 802.11g</strong>. Later families such as 802.11n and 802.11ac can use additional spatial streams and wider channels. Actual application throughput is lower than a PHY rate and depends on overhead, interference, contention and the backhaul.</p>
+<p>Bluetooth covers several use cases; Classic audio and Bluetooth Low Energy (LE) sensor connections are not identical stacks. In an LE sensor example, the radio PHY sends bits, the Link Layer manages advertising and links, and L2CAP provides channels for higher protocols. ATT defines access to attributes; GATT groups those attributes as services and characteristics, while GAP defines aspects of discovery and device roles. A temperature sensor may expose a reading as a characteristic, rather than acting as a general-purpose Wi-Fi IP link.</p>
+<h3>LTE network, voice and machine-type traffic</h3>
+<p>LTE joins an LTE radio access network (E-UTRAN) to an Evolved Packet Core (EPC). The user equipment talks to an <strong>eNodeB</strong> over the radio interface. In a simplified architecture, <strong>S1-MME</strong> carries control signaling toward the Mobility Management Entity (MME), and <strong>S1-U</strong> carries user traffic toward the Serving Gateway. The Packet Data Network Gateway provides connectivity to external packet networks. The control and user paths have different jobs.</p>
+<p>LTE itself is packet based. <strong>VoLTE</strong> provides managed voice through IP Multimedia Subsystem (IMS) services, rather than a dedicated legacy circuit. Networks and devices may also support fallback to older access for voice where applicable. SMS transport depends on deployment; examples include IMS-based SMS or the SGs interface between LTE core control and legacy circuit-switched signaling. Do not infer that every LTE icon guarantees VoLTE support.</p>
+<p><strong>LTE-Advanced (3GPP Release 10)</strong> introduced improvements such as carrier aggregation and enhanced multi-antenna support. Carrier aggregation combines component carriers when supported; it does not change the channel width a device supports by magic. <strong>NB-IoT</strong> is a narrowband cellular approach for many devices sending small traffic volumes, often with power-saving operation. An hourly meter message is a better fit than continuous high-definition video.</p>
+<h3>5G radio and core, with 6G clearly separated</h3>
+<p>5G NR is the radio interface; 5G Core is the system behind it. A standalone example uses a gNodeB and the 5G Core without requiring a 4G anchor. An early non-standalone mode can use LTE anchoring while adding NR radio capacity. Broader 5G designs serve different needs such as mobile broadband, low-latency reliable applications, and large populations of connected devices. Actual services vary by network and device. <strong>IMT-2030</strong> is ITU’s framework for what is commonly called 6G. A framework and ongoing evaluation are not evidence of a deployed network, universal speed, or fixed launch date.</p>
+<details><summary>Quick check: separate the radio link, service and backhaul</summary><p>A phone going from LTE to home Wi-Fi changes how it reaches a network. That does not in itself tell you what fibre or radio the provider uses upstream, nor whether the operator voice service uses IMS.</p></details>
+</section>
+<section id="module-3" class="module" aria-labelledby="m3-title">
+<p class="eyebrow">Module III · 14 periods</p>
+<h2 id="m3-title">How optical fibres carry signals</h2>
+<h3>Core, cladding, critical angle and acceptance</h3>
+<p>A fibre’s core guides light with help from the lower-index cladding. The coating protects the glass; it is not the optical guiding cladding. In a step-index ray model, total internal reflection can occur above the critical angle at the core/cladding interface, measured from the normal. The acceptance angle at the input is measured from the fibre axis. The two angles are not the same.</p>
+<div class="callout" id="na-example">
+<p><strong>Worked example · numerical aperture.</strong> With core index <code>n₁ = 1.48</code>, cladding index <code>n₂ = 1.46</code> and input from air, <code>NA = √(n₁² − n₂²) ≈ 0.242</code>. The acceptance half-angle is about <strong>14.0°</strong> in the simple meridional ray model. The acceptance cone spans twice that half-angle.</p>
+</div>
+<p>Single-mode fibre guides one spatial mode in the specified regime; multimode fibre supports multiple modes. In step-index multimode fibre, different paths can reach the end at different times. A graded core index can reduce this spread. Chromatic dispersion is different: different wavelength components can propagate at different group speeds, including in single-mode fibre. Attenuation lowers optical power; dispersion widens pulses.</p>
+<h3>Optical system and installation</h3>
+<p>An electrical input and driver modulate an optical source. LEDs have broad spectra and suit some short links; lasers can provide a more directional, narrower-spectrum source. At the receiving end a PIN photodiode converts incident light to current. An APD adds internal avalanche gain at the cost of more complex bias and added noise. The receiver conditions the signal before detection. No part of this lesson calls for energized fibre work: do not look into an unknown fibre or connector.</p>
+<p>At a conceptual level, cable laying requires a surveyed route and adherence to vendor pull-force and bend limits. A fusion splice joins aligned glass ends; a mechanical splice maintains alignment in a fixture. Connectors offer removable joints. A power meter with a suitable source checks end-to-end loss. An OTDR observes backscatter and reflections to estimate distance and identify events, subject to instrument resolution and setup. Field work needs trained personnel, suitable eye and fibre-shard precautions, and local procedures.</p>
+<h3>Trade bandwidth against equipment: DWDM</h3>
+<p>A DWDM multiplexer combines closely spaced optical channels into one fibre. The demultiplexer separates them at the receiver; individual transceivers still handle their own channels. A standardized frequency grid supports predictable channel placement. An optical amplifier, such as an EDFA in an appropriate band, boosts optical power without necessarily converting it to an electrical signal; it adds noise and does not by itself undo dispersion or regenerate digital timing.</p>
+<details><summary>Quick check: loss or dispersion?</summary><p>Lower received optical power with the same pulse shape indicates loss. A pulse arriving broader while its energy remains substantial indicates distortion or spreading. Actual links can exhibit both.</p></details>
+</section>
+<section id="module-4" class="module" aria-labelledby="m4-title">
+<p class="eyebrow">Module IV · 12 periods + 1 test period</p>
+<h2 id="m4-title">Fibre to the home and optical wireless networks</h2>
+<h3>Follow the FTTH path</h3>
+<p>A passive optical network (PON) uses an optical line terminal (OLT) at the provider and an optical network unit at the subscriber side. In a home installation the termination is often called an ONT. Between them, the optical distribution network (ODN) uses feeder and distribution fibre, a passive splitter, and drop fibre. The OLT and ONT need power; the splitter in the outside plant does not. Cabinet splitters divide optical power, not the number of IP addresses.</p>
+<div class="callout"><p><strong>Conceptual topology:</strong> provider OLT → feeder fibre → passive splitter → distribution and drop fibres → home ONT → Ethernet or home router.</p></div>
+<p>In a time-division PON example, downstream transmissions reach multiple endpoints, but each endpoint handles its intended traffic using protocol identifiers and security. Upstream slots are scheduled so bursts from different subscribers do not collide. The OLT uses ranging to account for different fibre distances. GPON and XGS-PON are distinct standard families; the latter specifies symmetric 10-gigabit-class line rates, not 10 Gbit/s per household on a shared branch.</p>
+<h3>Design exercise: an illustrative 16-home branch</h3>
+<p>Assign endpoints to a splitter only after considering route lengths, spare ports, expected capacity demands, access for maintenance, and the specific class of optics. Illustrative numbers below are not field specifications. For a perfect 1:16 splitter the power-division loss is <code>10 log₁₀(16) ≈ 12.04 dB</code>; a real splitter has additional losses, so the worked table assumes 13.5 dB for the whole specified splitter insertion loss. Do not add the ideal figure to the real insertion loss a second time.</p>
+<table id="power-budget"><caption>Sample worst-path optical loss budget</caption><thead><tr><th scope="col">Item and assumption</th><th scope="col">Loss or reserve</th></tr></thead><tbody>
+<tr><th scope="row">8 km fibre at 0.35 dB/km</th><td>2.8 dB</td></tr>
+<tr><th scope="row">One 1:16 splitter</th><td>13.5 dB</td></tr>
+<tr><th scope="row">Four connector pairs at 0.3 dB each</th><td>1.2 dB</td></tr>
+<tr><th scope="row">Six splices at 0.1 dB each</th><td>0.6 dB</td></tr>
+<tr><th scope="row">Engineering reserve</th><td>3.0 dB</td></tr>
+</tbody><tfoot><tr><th scope="row">Total planned requirement</th><td><strong>21.1 dB</strong></td></tr></tfoot></table>
+<p>If the allowed maximum optical path loss is assumed to be <strong>28 dB</strong>, the modeled spare budget is <strong>6.9 dB</strong> after reserve. A real design must verify both directions at their applicable wavelengths, the OLT/ONT optical class, shortest-path minimum loss and receiver overload, reach and split limits, vendor data, connectors, measurements and reserve. dB represents a ratio or loss; dBm is an absolute optical power referenced to a milliwatt.</p>
+<h3>Optical wireless communication</h3>
+<p>Optical wireless links use light through air rather than glass. Indoor infrared and visible-light systems and outdoor free-space optical links are examples. A receiver detects modulation of the incoming light. Obstructions and misalignment can interrupt a narrow beam; diffuse paths are possible in some indoor designs. Background light, fog or rain can limit performance. Optical wireless does not replace a fibre budget calculation, and safe emitters and proper deployment standards matter.</p>
+<details><summary>Quick check: where is the bottleneck?</summary><p>A phone beside a home router can have a strong Wi-Fi link while other households compete for shared PON capacity. Conversely, a fast optical access connection cannot solve poor local wireless coverage.</p></details>
+</section>
+<section id="review" aria-labelledby="review-title">
+<h2 id="review-title">Revision questions</h2>
+<ol>
+<li>Sketch a traditional cellular reuse pattern. Explain why handover and power control solve different problems.</li>
+<li>Draw the LTE control and user paths. Explain why the name “5G NR” says nothing by itself about the device’s backhaul or available voice service.</li>
+<li>Differentiate attenuation from dispersion and contrast fusion splicing with a connector. Evaluate the numerical-aperture example using your own calculation.</li>
+<li>Draw the OLT-to-ONT path and recalculate the loss budget if the route gains 2 km at the same model attenuation. State what additional endpoint checks remain.</li>
+</ol>
+<details><summary>Answer check for the revised fibre budget</summary><p>Extra fibre loss is <strong>0.7 dB</strong>. The new planned total is 21.8 dB and the remaining budget is 6.2 dB under the same assumptions. Real optical class, minimum and maximum optical path losses, receiver limits and directions still need checking.</p></details>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources and scope</h2>
+<p>Original independent study notes following the four modules of the published course syllabus. External references are optional; all explanations and examples are readable offline.</p>
+<ul>
+<li><a href="https://gptckothamangalam.ac.in/syllabus/Revision2021/EC/5/5043E.pdf">Government Polytechnic College Kothamangalam: Kerala Revision 2021 syllabus for 5043E</a></li>
+<li><a href="https://www.ieee802.org/11/abt80211.html">IEEE: 802.11 wireless LAN working group</a> and <a href="https://www.bluetooth.com/bluetooth-le-primer/">Bluetooth SIG: LE protocol primer</a></li>
+<li><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.300/">3GPP: LTE radio-access architecture specification archive</a> and <a href="https://www.itu.int/en/mediacentre/backgrounders/Pages/5g-fifth-generation-of-mobile-technologies.aspx">ITU: IMT-2020 and IMT-2030</a></li>
+<li>ITU-T fibre and access references: <a href="https://www.itu.int/rec/T-REC-G.652/en">G.652 single-mode fibre</a>, <a href="https://www.itu.int/rec/T-REC-G.694.1/en">G.694.1 DWDM grid</a>, <a href="https://www.itu.int/rec/T-REC-G.984.2/en">G.984.2 GPON physical layer</a>, and <a href="https://www.itu.int/rec/T-REC-G.9807.1/en">G.9807.1 XGS-PON</a>.</li>
+</ul>
+</section>
+</main>
+<footer><a href="/revision-2021.html">Back to Revision 2021 programmes</a> · <a class="no-print" href="?autoPrintNotes=1">Print / Save as PDF</a></footer>
+</div>
+<script src="/assets/js/print-notes.js" defer></script>
+</body>
+</html>
