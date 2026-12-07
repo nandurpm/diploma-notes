@@ -25,9 +25,8 @@ test('four Revision 2021 department cards and both course pages use revision-spe
     assert(html.includes('name="curriculum" content="REV2021"'));
     assert(html.includes('href="https://polypmna.dpdns.org' + path + '"'));
     assert(html.includes('<h1>' + title + '</h1>'));
-    assert(html.includes('href="?autoPrintNotes=1"'));
-    assert(html.includes('src="/assets/js/print-notes.js"'));
-    assert(!html.includes('/assets/js/lesson-navigation-fix.js'));
+    assert(html.includes('src="/assets/js/lesson-navigation-fix.js?v=20260819-ask-context1"'));
+    assert(!html.includes('/assets/js/print-notes.js')); // Do not auto-print twice.
     for (const dep of ['electronics-engineering','electronics-and-communication']) {
       const cards = read('revision-2021/' + dep + '.html').match(/<article\b[^>]*>[\s\S]*?<\/article>/g);
       const card = cards.find(c => c.includes('data-subject-code="' + code + '"'));
