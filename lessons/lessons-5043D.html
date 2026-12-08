@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5043D Digital Communication | Revision 2021 | POLY PMNA</title>
+<meta name="description" content="Digital Communication study lesson for Kerala Polytechnic Revision 2021, course 5043D: four modules with worked examples and practice.">
+<meta name="course-code" content="5043D">
+<meta name="course-title" content="Digital Communication">
+<meta name="curriculum" content="REV2021">
+<link rel="canonical" href="https://polypmna.dpdns.org/lessons/lessons-5043D.html">
+<style>
+:root{color-scheme:light;--ink:#17233b;--muted:#435675;--line:#c9d6e9;--accent:#154e9c;--wash:#edf5ff}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font:1rem/1.64 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:53rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header,section{padding:clamp(1rem,4vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:1rem;margin:0 0 1rem}
+h1,h2,h3{line-height:1.2;margin:.72em 0 .45em}h1{font-size:clamp(2rem,6vw,3.3rem);margin-top:.2em}p{margin:.65rem 0}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:.7rem 0 0;padding:0}nav a{display:inline-block;padding:.35rem .2rem}
+.kicker{font-weight:700;letter-spacing:.055em;color:var(--accent)}.muted{color:var(--muted)}.example{background:var(--wash);border-inline-start:4px solid var(--accent);padding:.75rem 1rem;margin:1rem 0}details{padding:.6rem 0}summary{font-weight:650;cursor:pointer}code{font:inherit;font-family:ui-monospace,monospace}li+li{margin-top:.25rem}
+@media print{.no-print{display:none}body{background:white}main{max-width:none;padding:0}nav{display:none}header,section{border:0;padding:0;margin:0 0 1rem}h2,h3{break-after:avoid}.example{break-inside:avoid}details::details-content{content-visibility:visible}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="/assets/media/poly-pmna-favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1d4ed8">
+<script type="application/ld+json" data-poly-structured-data>{"@context":"https://schema.org","@type":"LearningResource","name":"5043D Digital Communication | Revision 2021 | POLY PMNA","url":"https://polypmna.dpdns.org/lessons/lessons-5043D.html","description":"Digital Communication study lesson for Kerala Polytechnic Revision 2021, course 5043D: four modules with worked examples and practice.","isPartOf":{"@type":"WebSite","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"publisher":{"@type":"Organization","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"inLanguage":["en","ml"],"learningResourceType":"Course handbook","educationalLevel":"Diploma","audience":{"@type":"EducationalAudience","educationalRole":"student"},"identifier":"5043D"}</script>
+</head>
+<body>
+<main id="main-content">
+<header>
+<p class="kicker">POLY PMNA · REVISION 2021 · 5043D</p>
+<h1>Digital Communication</h1>
+<p class="muted">Semester 5 · 4 credits · Electronics Engineering / Electronics and Communication Engineering</p>
+<p>Follow a signal from its first sample to its arrival at the receiver. Each module tackles a different decision: how to represent it, how to transmit it, how to protect it, and how to share the channel.</p>
+<nav aria-label="Lesson modules"><ul><li><a href="#m1">1. Pulse coding</a></li><li><a href="#m2">2. Sending bits</a></li><li><a href="#m3">3. Coding</a></li><li><a href="#m4">4. Sharing radio spectrum</a></li><li><a href="#source">Syllabus</a></li></ul></nav>
+</header>
+
+<section id="m1" aria-labelledby="m1-h">
+<h2 id="m1-h">1. Sampling and digital pulse modulation</h2>
+<p>Think of a transmitter taking snapshots of a microphone voltage. The analogue front end limits the input bandwidth; the sampler takes readings at fixed intervals; the quantizer rounds each reading to a valid level; the encoder sends a code for that level. The receiver makes symbol decisions, decodes the levels, and uses a reconstruction filter to recover the waveform. Digital regeneration and error checks can limit accumulated noise, but conversion and transmission still introduce errors.</p>
+<h3>Sampling: when and how often?</h3>
+<ul><li><strong>Ideal impulse sampling:</strong> mathematical samples at isolated instants.</li><li><strong>Natural sampling:</strong> each finite-width pulse follows the input during its short sampling window.</li><li><strong>Flat-top sampling:</strong> sample-and-hold keeps one voltage constant through a short window.</li></ul>
+<p>A baseband signal band-limited to <var>B</var> Hz needs a sampling rate greater than <strong>2<var>B</var></strong> for robust reconstruction. Frequencies above half the sampling rate can masquerade as lower frequencies. A real anti-alias filter and some extra sample-rate margin prevent this.</p>
+<h3>Quantization and PCM</h3>
+<p>With <var>n</var> bits there are 2<sup>n</sup> codes. A uniform quantizer divides its input span into equally sized bins of width Δ. For a uniform mid-bin reconstruction level and a non-clipped input, the amplitude error stays within Δ/2. Under the usual ideal uniform-error model, mean-squared quantization error is Δ²/12. Non-uniform quantization places more levels where finer resolution matters. Companding compresses the amplitude range before coding and applies a matching expansion after decoding.</p>
+<aside class="example"><strong>Worked example.</strong> For a 0–4 V input and 8 bits, Δ = 4/256 = 15.625 mV; the largest in-range error is 7.8125 mV. At 8 ksample/s the raw PCM stream is 64 kbit/s. For ideal binary Nyquist signalling the one-sided baseband bandwidth is at least 32 kHz; framing, line coding, and practical pulse shaping change the actual requirement.</aside>
+<h3>Predicting the next sample</h3>
+<p><strong>DPCM</strong> encodes the quantized difference between a sample and its prediction, rather than the full level. The decoder combines each difference with the same prediction based on reconstructed values. <strong>Delta modulation</strong> uses a one-bit decision: step the local estimate up or down. A fixed small step cannot track a fast ramp (slope overload); a large step makes the estimate bounce around a slowly changing input (granular noise). <strong>Adaptive delta modulation</strong> increases step size during sustained runs in one direction and shrinks it near steady values.</p>
+<details><summary>Check yourself: why does a higher sampling rate help delta modulation track a ramp?</summary><p>For fixed step Δ and sample period <var>T</var>, the steepest staircase slope is Δ/<var>T</var>. Faster sampling reduces <var>T</var> and raises that slope, though it also sends more bits per second.</p></details>
+</section>
+
+<section id="m2" aria-labelledby="m2-h">
+<h2 id="m2-h">2. Modulation, multiplexing and transmission</h2>
+<h3>Put the bit on a carrier</h3>
+<ul>
+<li><strong>ASK:</strong> vary amplitude; on-off keying is the simplest case. A receiver can detect an envelope and compare it with a threshold. The decision is sensitive to amplitude changes.</li>
+<li><strong>BFSK:</strong> choose one tone for 0 and another for 1. A simple noncoherent receiver compares energy in two tone bands. Tone spacing, shaping, and detection affect bandwidth and performance.</li>
+<li><strong>BPSK:</strong> send one of two opposite phases. Correlate with a phase-aligned reference and decide based on sign. This requires coherent timing and carrier recovery but is power-efficient in the ideal noise model.</li>
+<li><strong>DPSK:</strong> represent a bit by the phase change from the previous symbol; compare successive symbols rather than relying on an absolute phase reference.</li>
+<li><strong>QPSK:</strong> use four phase states and two bits per symbol. The receiver separates in-phase and quadrature components. Gray mapping helps make an adjacent-state error change only one bit.</li>
+</ul>
+<aside class="example"><strong>Worked example.</strong> Sending 24 kbit/s before adding overhead needs 24 ksymbol/s with BPSK but 12 ksymbol/s with QPSK. Roll-off, pulse shape, and occupied-bandwidth definition still matter; the symbol-rate calculation alone is not an RF channel specification.</aside>
+<h3>Combine several streams</h3>
+<p><strong>TDM:</strong> sources → frame/slot selector → shared link → clocked slot separator. Each stream gets time, so receivers must recover slot and frame timing. Four 8 kbit/s channels need at least 32 kbit/s before synchronisation overhead. <strong>FDM:</strong> sources → separate carrier modulation and filtering → sum → shared link → filter and demodulate each band. All streams can be present at once, but guard bands and filters consume spectrum.</p>
+<p><strong>Simplex</strong> sends one way, as in a broadcast. <strong>Half-duplex</strong> supports both ways but takes turns, as on a push-to-talk radio. <strong>Full duplex</strong> supports simultaneous two-way traffic. These describe direction, not timing: an <strong>asynchronous</strong> UART frame uses start/stop bits, while a <strong>synchronous</strong> link keeps or recovers timing across a block.</p>
+<details><summary>Check yourself: can two-way traffic be asynchronous?</summary><p>Yes. Duplex describes direction and simultaneity. Synchronisation describes how endpoints identify bit or frame boundaries.</p></details>
+</section>
+
+<section id="m3" aria-labelledby="m3-h">
+<h2 id="m3-h">3. Information, compression and error control</h2>
+<p>For a symbol with probability <var>p</var>, its information is −log₂(<var>p</var>) bits. Entropy is the average of this quantity over the source alphabet. In the ideal band-limited additive white Gaussian noise model, the Shannon–Hartley capacity is <var>C</var> = <var>B</var> log₂(1 + S/N) bit/s. Use a linear power ratio, not a decibel value, in the formula.</p>
+<aside class="example"><strong>Worked example.</strong> With <var>B</var> = 3 kHz and S/N = 15, <var>C</var> = 3000 log₂(16) = 12 kbit/s. This is a theoretical limit, not a promise that an uncoded modem reaches it.</aside>
+<p><strong>Source coding</strong> reduces avoidable redundancy. Shannon–Fano coding sorts the symbols by probability, splits the list into groups as close in total probability as practical, and assigns a branch bit at each split. For probabilities 0.4, 0.3, 0.2, 0.1, one prefix code is <code>0, 10, 110, 111</code>; its average is 1.9 bits per symbol.</p>
+<p><strong>Channel coding</strong> deliberately adds structured redundancy. A binary linear block code maps fixed-size data blocks to codewords; the sum of any two codewords (XOR) is another codeword. Minimum Hamming distance <var>d</var> guarantees detection of up to <var>d</var>−1 bit errors or correction of up to ⌊(<var>d</var>−1)/2⌋ under the corresponding decoding assumptions. A single even parity bit finds odd numbers of flips but cannot locate them and misses even counts. Convolutional encoders use memory: output depends on recent inputs as well as the current bit, and a trellis decoder such as Viterbi estimates the most likely path.</p>
+<aside class="example"><strong>Hamming (7,4), even parity.</strong> Put <code>1011</code> in positions 3, 5, 6, 7. Check groups {1,3,5,7}, {2,3,6,7}, {4,5,6,7}; the parity bits are 0, 1, 0 at positions 1, 2, 4. The word is <code>0110011</code>. If position 5 flips, checks 1 and 4 fail. Binary syndrome <code>101</code> points to bit 5. This example assumes a single error; ordinary Hamming (7,4) is not a reliable double-error-correcting code.</aside>
+<details><summary>Check yourself: why not remove all redundancy before sending bits?</summary><p>Compression and error protection serve different jobs. Remove redundancy the decoder does not need to represent the source, then add redundancy deliberately so the receiver can detect or correct likely channel errors.</p></details>
+</section>
+
+<section id="m4" aria-labelledby="m4-h">
+<h2 id="m4-h">4. Spread spectrum, multiple access and OFDM</h2>
+<p>A pseudo-noise (PN) sequence looks noise-like but is reproducible from its starting state. In <strong>DSSS</strong>, faster chips spread the data across more bandwidth. A synchronized receiver correlates with the same code to recover the desired stream. In <strong>FHSS</strong>, transmitter and receiver follow the same schedule of carrier-frequency hops. Neither method, by itself, guarantees secrecy.</p>
+<ul><li><strong>TDMA:</strong> users take distinct time slots on shared spectrum; timing and guard intervals matter.</li><li><strong>FDMA:</strong> users occupy distinct frequency bands; guard bands and filtering matter.</li><li><strong>CDMA:</strong> users overlap in time and frequency but use distinguishable spreading codes. Power control helps prevent a strong nearby transmitter from swamping a weaker one. A RAKE receiver aligns and weights resolvable delayed copies before combining them.</li></ul>
+<p><strong>OFDM</strong> distributes parallel data across many orthogonal subcarriers. Adjacent spectra can overlap: the ideal receiver integrates over the useful symbol duration and exploits their orthogonality. In time, a symbol is the sum of the active subcarriers plus any cyclic prefix. In frequency, each rectangularly windowed subcarrier has a sinc-shaped spectrum, with ideal zeros at the centres of the others. An FFT separates the streams; a cyclic prefix long enough for the relevant delay spread helps with multipath but consumes time. Carrier-frequency offset and timing errors can break practical orthogonality.</p>
+<aside class="example"><strong>Worked example.</strong> A useful OFDM symbol of 64 µs gives spacing 1/(64 µs) = 15.625 kHz. An 8 µs cyclic prefix makes the transmitted symbol 72 µs long, but it does not change the ideal spacing, which uses the useful duration.</aside>
+<details><summary>Check yourself: how is regular OFDM different from OFDMA?</summary><p>OFDM is a multicarrier transmission method. OFDMA also assigns groups of time-frequency resources to different users.</p></details>
+</section>
+
+<section id="source" aria-labelledby="source-h">
+<h2 id="source-h">Syllabus and revision practice</h2>
+<p>Scope cross-checked against the <a href="https://gptcperumbavoor.ac.in/gptcpbvr/Syllabus/REV2021/5043D.pdf">Revision 2021 course syllabus hosted by Government Polytechnic College, Perumbavoor</a>. The worked examples and check questions above are original teaching examples.</p>
+<p>Before an exam, draw one block diagram for each module, label the design assumptions in each calculation, and explain the difference between a limit, an ideal classroom result, and actual equipment behaviour.</p>
+</section>
+<footer class="no-print"><a href="/revision-2021.html">Back to Revision 2021 programmes</a></footer>
+</main>
+
+  <!-- Shared full-screen lesson standard -->
+  <script src="/assets/js/lesson-navigation-fix.js?v=20260819-ask-context1" defer></script>
+</body>
+</html>
