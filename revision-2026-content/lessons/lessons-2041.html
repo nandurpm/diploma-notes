@@ -1536,9 +1536,11 @@
 <details class="topic" open="">
 <summary>Protection Devices — Fuses, MCB, ELCB, Neutral Link</summary>
 <div class="topic-body">
-<p><strong>Fuse:</strong> A sacrificial device that melts when current exceeds a safe value, opening the circuit. Types: <em>Reversible (rewirable)</em> and <em>Cartridge (HRC)</em>.</p>
+<p><strong>Fuse:</strong> A sacrificial device whose fuse element melts under sufficient overcurrent for long enough, opening the circuit. Rewirable and cartridge are different constructions. A cartridge is an enclosed fuse link; an <strong>HRC (high rupturing capacity)</strong> fuse link has a specified high breaking capacity at its rated voltage. Cartridge construction alone does not establish that rating.</p>
 <p><strong>Miniature Circuit Breaker (MCB):</strong> A protective switch that trips automatically on overcurrent or short-circuit. Can be reset manually. Common ratings: 6A, 10A, 16A, 20A, 32A.</p>
-<p><strong>Earth Leakage Circuit Breaker (ELCB) / Residual Current Device (RCD):</strong> Detects leakage currents (imbalance between phase and neutral) and trips to prevent electric shock.</p>
+<p><strong>Earth Leakage Circuit Breaker (ELCB):</strong> This is the syllabus term. A legacy voltage-operated ELCB responds to a voltage rise on the protected earthing system. A modern <strong>residual current device (RCD)</strong> responds to a current imbalance among the live conductors it monitors. On a single-phase circuit, it compares the outgoing line current with the returning neutral current.</p>
+<p><strong>RCCB and RCBO:</strong> An RCCB provides residual-current protection without integral overcurrent protection. An RCBO combines residual-current and overcurrent protection. An ordinary MCB provides overcurrent protection, not residual-current protection.</p>
+<p><strong>Malayalam support:</strong> പഴയ voltage-operated ELCB എർത്തിങ് സംവിധാനത്തിലെ വോൾട്ടേജ് ഉയർച്ചയാണ് തിരിച്ചറിയുന്നത്. RCD നിരീക്ഷിക്കുന്ന ലൈവ് കണ്ടക്ടറുകളിലെ കറന്റിന്റെ അസന്തുലിതാവസ്ഥ തിരിച്ചറിയുന്നു. RCCB-യിൽ ഓവർകറന്റ് സംരക്ഷണം ഉൾപ്പെടുത്തിയിട്ടില്ല; RCBO-യിൽ രണ്ടും ഉണ്ട്.</p>
 <p><strong>Neutral Link:</strong> A connection point for all neutral wires in the distribution board, providing a common return path.</p>
 <div class="table-wrap">
 <table>
@@ -1546,13 +1548,17 @@
 <thead><tr><th>Device</th><th>Protection Against</th><th>Reset</th><th>Common Rating</th></tr></thead>
 <tbody>
 <tr><td>Fuse (rewirable)</td><td>Overcurrent, short-circuit</td><td>Replace wire</td><td>5A, 15A, 30A</td></tr>
-<tr><td>Fuse (cartridge/HRC)</td><td>Overcurrent, short-circuit</td><td>Replace cartridge</td><td>2A–100A</td></tr>
+<tr><td>Cartridge fuse</td><td>Overcurrent within the fuse link’s rated characteristics</td><td>Replace fuse link</td><td>See current, voltage and breaking-capacity markings</td></tr>
 <tr><td>MCB</td><td>Overcurrent, short-circuit</td><td>Manual reset</td><td>6A, 10A, 16A, 20A, 32A</td></tr>
-<tr><td>ELCB / RCD</td><td>Earth leakage (shock)</td><td>Manual reset</td><td>30mA, 100mA, 300mA</td></tr>
+<tr><td>Legacy voltage-operated ELCB</td><td>Voltage rise on the protected earthing system</td><td>Manual reset</td><td>Check device markings</td></tr>
+<tr><td>RCCB</td><td>Residual current; no integral overcurrent protection</td><td>Manual reset</td><td>Rated residual operating current (I<sub>Δn</sub>) and load-current rating are different</td></tr>
+<tr><td>RCBO</td><td>Residual current and overcurrent</td><td>Manual reset</td><td>Check both residual-current and overcurrent ratings</td></tr>
 </tbody>
 </table>
 </div>
-<div class="safety"><strong>⚠️ Safety Note:</strong> Never bypass a fuse or MCB. Use the correct rating for each circuit. ELCBs are mandatory for shock protection in modern installations.</div>
+<div class="safety"><strong>⚠️ Safety Note:</strong> Never bypass a protective device. A suitable RCD can reduce the risk of injury in certain shock scenarios, but it cannot prevent every shock or replace earthing or safe isolation. Not all residual-current ratings serve the same purpose. Selection and installation must follow the applicable requirements and be handled by a qualified person.</div>
+<p><strong>References:</strong> <a href="https://webstore.iec.ch/en/publication/67980">IEC 61008-1 (RCCBs)</a>; <a href="https://webstore.iec.ch/en/publication/67981">IEC 61009-1 (RCBOs)</a>; <a href="https://www.hse.gov.uk/ELECTRICITY/faq.htm">HSE (limits of RCD protection)</a>; <a href="https://www.eaton.com/gb/en-gb/products/electronic-components/faq/fuse-frequently-asked-questions.html">Eaton (fuse breaking capacity)</a>.</p>
+<p><strong>Photo guides:</strong> <a href="https://circuitscope.pages.dev/components/fuse/">Cartridge fuse</a>, <a href="https://circuitscope.pages.dev/components/hrc-fuse/">HRC fuse</a>, <a href="https://circuitscope.pages.dev/components/rccb/">RCCB</a> and <a href="https://circuitscope.pages.dev/components/rcbo/">RCBO</a>.</p>
 </div>
 </details>
 <!-- Topic 2.4 -->
@@ -1582,7 +1588,7 @@
 <p><strong>Prevention Measures:</strong></p>
 <ul>
 <li>Use insulated tools and wear rubber-soled shoes.</li>
-<li>Install ELCBs/RCDs for shock protection.</li>
+<li>Use suitable residual-current protection where required; only a qualified person should select and install protective devices. Do not treat an RCD as proof that a circuit is safe to touch.</li>
 <li>Ensure proper earthing of all equipment.</li>
 <li>Keep electrical panels dry and accessible.</li>
 <li>Never touch electrical equipment with wet hands.</li>
@@ -1664,7 +1670,7 @@
 </div>
 </details>
 <div class="topic-body" style="padding:8px 26px 16px;">
-<div class="tip"><strong>🧠 Module II — Quick Summary:</strong> Domestic supply uses single-phase (230V) with phase, neutral, earth. Protection devices (fuses, MCB, ELCB) are critical for safety. Earthing provides a safe fault path. Power factor affects efficiency; energy billing is based on kWh consumption.</div>
+<div class="tip"><strong>🧠 Module II — Quick Summary:</strong> Domestic supply uses single-phase (230V) with phase, neutral, earth. Fuses and MCBs provide overcurrent protection; an RCD addresses residual current. A legacy voltage-operated ELCB detects a voltage rise instead. Earthing provides a safe fault path. Power factor affects efficiency; energy billing is based on kWh consumption.</div>
 </div>
 </section>
 <!-- ============================================================ -->
@@ -2177,7 +2183,7 @@
 <div class="qa-body answer">A domestic supply system consists of: (1) <strong>Service Connection</strong> — brings supply from distribution pole to the premises. (2) <strong>Energy Meter</strong> — measures consumption in kWh. (3) <strong>Main Switch</strong> — disconnects the entire supply for safety. (4) <strong>Distribution Board</strong> — contains MCBs, fuses, neutral link; distributes to sub-circuits. (5) <strong>Final Sub-circuits</strong> — supply lighting, power, and appliances.</div>
 </details>
 <details class="qa"><summary>What is the difference between a fuse and an MCB? List the types of protection devices used in domestic installations.</summary>
-<div class="qa-body answer"><strong>Fuse:</strong> A sacrificial device that melts on overcurrent, needs replacement. <strong>MCB:</strong> A protective switch that trips on overcurrent/short-circuit, can be reset manually. <strong>Protection devices:</strong> Rewirable fuse, Cartridge (HRC) fuse, MCB, ELCB/RCD, Neutral link.</div>
+<div class="qa-body answer"><strong>Fuse:</strong> A sacrificial device that melts on overcurrent, needs replacement. <strong>MCB:</strong> A protective switch that trips on overcurrent/short-circuit, can be reset manually. <strong>Protection devices:</strong> Rewirable and cartridge fuses, MCBs and current-operated RCDs such as RCCBs and RCBOs. HRC describes breaking capacity, not every cartridge fuse. The syllabus also uses the term ELCB; legacy voltage-operated ELCBs use a different detection principle. A neutral link is a connection point, not a protective device.</div>
 </details>
 <details class="qa"><summary>Define power factor. Calculate the active power, reactive power, and apparent power for a load drawing 5A at 230V with power factor 0.8 lagging.</summary>
 <div class="qa-body answer"><strong>Power Factor:</strong> The ratio of real power to apparent power. PF = cos φ = P/S. <strong>Given:</strong> V = 230V, I = 5A, PF = 0.8. <strong>S = V·I = 1150 VA.</strong> <strong>P = S·PF = 1150×0.8 = 920 W.</strong> <strong>Q = √(S² − P²) = √(1,322,500 − 846,400) = √476,100 ≈ 690 VAR.</strong></div>
@@ -2346,7 +2352,11 @@
 <tr><td>DC</td><td>Direct Current — flows in one direction</td></tr>
 <tr><td>RMS</td><td>Root Mean Square — effective value of AC</td></tr>
 <tr><td>MCB</td><td>Miniature Circuit Breaker — resettable overcurrent protection</td></tr>
-<tr><td>ELCB</td><td>Earth Leakage Circuit Breaker — shock protection</td></tr>
+<tr><td>ELCB</td><td>Earth Leakage Circuit Breaker; legacy voltage-operated types detect a voltage rise on the protected earthing system</td></tr>
+<tr><td>RCD</td><td>Residual Current Device; detects a current imbalance</td></tr>
+<tr><td>RCCB</td><td>Residual-current circuit-breaker without integral overcurrent protection</td></tr>
+<tr><td>RCBO</td><td>Residual-current circuit-breaker with integral overcurrent protection</td></tr>
+<tr><td>HRC</td><td>High Rupturing Capacity; describes a fuse link with high rated breaking capacity</td></tr>
 <tr><td>Earthing</td><td>Connecting equipment to earth for safety</td></tr>
 <tr><td>Power Factor</td><td>Ratio of real power to apparent power</td></tr>
 <tr><td>kWh</td><td>Kilowatt-hour — commercial unit of energy</td></tr>
