@@ -7588,6 +7588,20 @@
       "subjectName": "Financial Accounting II",
       "revision": "REV2021",
       "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=2142#subject-2142"
+    },
+    "REV2021:5043D:lessons/lessons-5043D.html": {
+      "messageId": "projects/poly-pmna/messages/-4442692859277851889",
+      "subjectCode": "5043D",
+      "subjectName": "Digital Communication",
+      "revision": "REV2021",
+      "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=5043D#subject-5043D"
+    },
+    "REV2021:5043E:lessons/lessons-5043E.html": {
+      "messageId": "projects/poly-pmna/messages/6493466478068172041",
+      "subjectCode": "5043E",
+      "subjectName": "Telecommunication Networks",
+      "revision": "REV2021",
+      "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=5043E#subject-5043E"
     }
   }
 }
