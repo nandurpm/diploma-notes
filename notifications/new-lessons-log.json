@@ -7602,6 +7602,13 @@
       "subjectName": "Telecommunication Networks",
       "revision": "REV2021",
       "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=5043E#subject-5043E"
+    },
+    "REV2021:5048:lessons/lessons-5048.html": {
+      "messageId": "projects/poly-pmna/messages/-4145746331706125709",
+      "subjectCode": "5048",
+      "subjectName": "Industrial Automation Lab",
+      "revision": "REV2021",
+      "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=5048#subject-5048"
     }
   }
 }
