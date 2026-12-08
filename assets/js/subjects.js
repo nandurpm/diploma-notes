@@ -79,7 +79,7 @@ const SUBJECTS = [
   { revision: "2021", code: "5041", name: "Embedded Systems", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
   { revision: "2021", code: "5042", name: "Communication Engineering", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
   { revision: "2021", code: "5043", name: "Industrial Electronics", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
-  { revision: "2021", code: "5048", name: "Embedded Systems Lab", department: "Electronics Engineering", semester: "Semester 5", type: "Lab" },
+  { revision: "2021", code: "5048", name: "Industrial Automation Lab", department: "Electronics Engineering", semester: "Semester 5", type: "Lab" },
   { revision: "2021", code: "5049", name: "Communication Engineering Lab", department: "Electronics Engineering", semester: "Semester 5", type: "Lab" },
   { revision: "2021", code: "6041", name: "Computer Hardware and Networking", department: "Electronics Engineering", semester: "Semester 6", type: "Theory" },
   { revision: "2021", code: "6042", name: "Optical Fiber Communication", department: "Electronics Engineering", semester: "Semester 6", type: "Theory" },

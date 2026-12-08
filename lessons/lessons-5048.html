@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5048 Industrial Automation Lab | Revision 2021 | POLY PMNA</title>
+<meta name="description" content="Industrial Automation Lab study lesson for Kerala Polytechnic Revision 2021, course 5048: SCR timing, virtual power-control and converter waveforms, and PLC on-delay practice.">
+<meta name="course-code" content="5048">
+<meta name="course-title" content="Industrial Automation Lab">
+<meta name="curriculum" content="REV2021">
+<link rel="canonical" href="https://polypmna.dpdns.org/lessons/lessons-5048.html">
+<style>
+:root{color-scheme:light;--ink:#17233b;--muted:#435675;--line:#c9d6e9;--accent:#154e9c;--wash:#edf5ff}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font:1rem/1.64 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:53rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header,section{padding:clamp(1rem,4vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:1rem;margin:0 0 1rem}
+h1,h2,h3{line-height:1.2;margin:.72em 0 .45em}h1{font-size:clamp(2rem,6vw,3.3rem);margin-top:.2em}p{margin:.65rem 0}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:.7rem 0 0;padding:0}nav a{display:inline-block;padding:.35rem .2rem}
+.kicker{font-weight:700;letter-spacing:.055em;color:var(--accent)}.muted{color:var(--muted)}.example{background:var(--wash);border-inline-start:4px solid var(--accent);padding:.75rem 1rem;margin:1rem 0}details{padding:.6rem 0}summary{font-weight:650;cursor:pointer}code{font:inherit;font-family:ui-monospace,monospace}li+li{margin-top:.25rem}
+@media print{.no-print{display:none}body{background:white}main{max-width:none;padding:0}nav{display:none}header,section{border:0;padding:0;margin:0 0 1rem}h2,h3{break-after:avoid}.example{break-inside:avoid}details::details-content{content-visibility:visible}}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}td,th{padding:.4rem;border:1px solid var(--line);overflow-wrap:anywhere;text-align:left}thead{background:var(--wash)}[lang=ml]{font-family:"Noto Sans Malayalam",system-ui,sans-serif}@media print{tr{break-inside:avoid}}
+</style>
+    <link rel="icon" type="image/svg+xml" href="/assets/media/poly-pmna-favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1d4ed8">
+<script type="application/ld+json" data-poly-structured-data>{"@context":"https://schema.org","@type":"LearningResource","name":"5048 Industrial Automation Lab | Revision 2021 | POLY PMNA","url":"https://polypmna.dpdns.org/lessons/lessons-5048.html","description":"Industrial Automation Lab study lesson for Kerala Polytechnic Revision 2021, course 5048: SCR timing, virtual power-control and converter waveforms, and PLC on-delay practice.","isPartOf":{"@type":"WebSite","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"publisher":{"@type":"Organization","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"inLanguage":["en","ml"],"learningResourceType":"Course handbook","educationalLevel":"Diploma","audience":{"@type":"EducationalAudience","educationalRole":"student"},"identifier":"5048"}</script>
+</head>
+<body>
+<main id="main-content">
+
+<header><p class="kicker">POLY PMNA · REVISION 2021 · 5048</p><h1>Industrial Automation Lab</h1><nav aria-label="Lab sections"><ul><li><a href="#co1-identify-trigger-evidence">SCR timing</a></li><li><a href="#co2-read-switching-effects-in-the-load-waveform">Controlled waveforms</a></li><li><a href="#co3-recognize-converter-and-oscillator-signatures">Converter traces</a></li><li><a href="#co4-test-a-virtual-on-delay-indicator">Virtual PLC</a></li><li><a href="#open-ended-project-and-practical-record">Practical record</a></li></ul></nav></header>
+<p>This lesson is for Revision 2021. In Revision 2026 the same code identifies <a href="/revision-2026-content/lessons/lessons-5048.html">Computer Hardware &amp; Networking Lab</a>.</p>
+<p>Revision 2021 · Semester 5 · 1.5 credits · 45 practical periods</p>
+<p>The public programme scheme lists this as Core for Electronics
+Engineering and Elective for Electronics and Communication Engineering.
+The course includes supervised laboratory work. This companion uses
+simulation and waveform interpretation to prepare the learner for that
+work. Use only the supplied virtual signals and instructor records for
+the exercises below.</p>
+<p><a
+href="https://gptckothamangalam.ac.in/syllabus/Revision2021/EC/5/5048.pdf">Official
+course outline</a> · <a
+href="https://gptckothamangalam.ac.in/syllabus.php?dept=4&amp;scheme=2">Electronics
+Engineering scheme</a> · <a
+href="https://gptcperumbavoor.ac.in/gptcpbvr/syllabus1.php?branch=20">Electronics
+and Communication scheme</a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Block</th>
+<th scope="col">Practice</th>
+<th scope="col">Periods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CO1</td>
+<td>SCR characteristics and trigger timing</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>CO2</td>
+<td>Controlled rectification and other power-control observations</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>CO3</td>
+<td>Switching converter and oscillator waveform interpretation</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>CO4</td>
+<td>PLC ladder logic, timed indicator and open-ended experiment</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Lab examinations</td>
+<td>Two 1.5-period assessments</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="co1-identify-trigger-evidence">CO1. Identify trigger
+evidence</h2>
+<ul>
+<li>M1.01. On an instructor-provided illustrative SCR V–I plot, label
+reverse blocking, forward blocking, and conducting regions. Record the
+gate condition written on the curve. Explain why latching current and
+holding current describe separate moments in the cycle.</li>
+<li>M1.02–M1.04. Compare resistive, RC and UJT trigger traces. Align the
+horizontal axes at the supply’s positive zero crossing. Mark the gate
+event and the first sustained conduction. On the SCR trace mark voltage
+falling as it conducts. On the resistive-load trace mark the first
+nonzero output. Record the measured angle range for each supplied trace
+set.</li>
+<li>Worked timing check. With a hypothetical 50 Hz reference waveform,
+one cycle is 20 ms. A gate event 4.00 ms after the positive zero
+crossing is 72°. Apply the same conversion to 1.00 ms and 6.00 ms to get
+18° and 108°. Real firing-angle boundaries depend on the instructor’s
+supplied circuit and traces.</li>
+</ul>
+<h2 id="co2-read-switching-effects-in-the-load-waveform">CO2. Read
+switching effects in the load waveform</h2>
+<ul>
+<li>M2.01. For the ideal half-wave resistive-load example below, shade
+conduction from firing angle α to 180°. The output follows the positive
+sine only during conduction. Calculate AVG and RMS across a full cycle.
+Compare with the unregulated half-wave diode waveform at zero firing
+delay.</li>
+<li>M2.02. On two supplied symmetrical TRIAC waveforms, compare the
+positive- and negative-half-cycle delays and record any asymmetry.
+Explain which of two traces would give higher RMS voltage for the same
+waveform amplitude and load model.</li>
+<li>M2.03. For the supplied SCR drive observation sheet, record command,
+measured output and speed separately. The ideal resistive-load result
+below cannot predict the motor’s speed or current.</li>
+<li>M2.04. For the UJT/SCR delay schematic supplied in class,
+distinguish request, trigger and output events. Read their timestamps
+from a trace and state which delay you measured.</li>
+</ul>
+<p>For phase angle θ in radians, the virtual load voltage is Vpk sin θ
+from α through π and zero elsewhere. For a model peak voltage of 10 V,
+use these expressions, with α in radians:</p>
+<ul>
+<li>Mean = Vpk × (1 + cos α) / (2π).</li>
+<li>RMS = Vpk × √[(π − α + sin(2α)/2) / (4π)]. At 180° there is no
+conduction. Do not substitute these hypothetical values for measured
+limits or component ratings.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Firing angle</th>
+<th scope="col">Mean over a full cycle</th>
+<th scope="col">RMS over a full cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0°</td>
+<td>3.183 V</td>
+<td>5.000 V</td>
+</tr>
+<tr class="even">
+<td>60°</td>
+<td>2.387 V</td>
+<td>4.485 V</td>
+</tr>
+<tr class="odd">
+<td>90°</td>
+<td>1.592 V</td>
+<td>3.536 V</td>
+</tr>
+<tr class="even">
+<td>120°</td>
+<td>0.796 V</td>
+<td>2.211 V</td>
+</tr>
+<tr class="odd">
+<td>180°</td>
+<td>0.000 V</td>
+<td>0.000 V</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check.</strong> At 90° the mean and RMS differ. The mean
+describes signed waveform area per cycle. The RMS result determines
+power for an ideal fixed resistance using P = RMS² / R. For a 100 Ω
+example, RMS 3.536 V gives approximately 0.125 W. <a
+href="https://circuitscope.pages.dev/electro/#tools/simulations/half-wave-rectifier">Related
+half-wave tool</a></p>
+<h2 id="co3-recognize-converter-and-oscillator-signatures">CO3.
+Recognize converter and oscillator signatures</h2>
+<ul>
+<li>M3.01. On an example DIAC oscillator trace, identify slow charging
+and the quick change at trigger. Three equivalent pulses at 0, 12 and 24
+ms give an interval of 12 ms and frequency about 83.3 Hz. State which
+marker pair you used.</li>
+<li>M3.02. Draw a functional block diagram of the class SCR charger and
+emergency-lamp examples. From the supplied diagrams identify the paths
+for source present and source absent, and name the observed indication
+for each condition. Use a supervised fixture for any instructor-assigned
+practical work.</li>
+<li>M3.03. In a supplied BJT inverter waveform, label the period, peak
+and polarity changes. A bipolar, symmetric ideal square wave of +5 V and
+−5 V has 0 V mean and 5 V RMS. Identify the averaging interval. This is
+waveform interpretation rather than a design specification. <a
+href="https://circuitscope.pages.dev/components/bjt/">BJT
+identification</a></li>
+</ul>
+<h2 id="co4-test-a-virtual-on-delay-indicator">CO4. Test a virtual
+on-delay indicator</h2>
+<p>M4.01 and M4.02. Use a PLC simulator, with Boolean variables and no
+equipment mapping. The indicator is simply a virtual lamp. In ladder,
+series tests for Enable and Request form the TON input, with preset 2 s.
+Use TON.Q for the lamp. Record TON.ET and Q when the inputs change
+before and after the preset. The table uses an ideal time trace. A real
+simulation task observes input transitions on its execution cycle.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Time in ms</th>
+<th scope="col">Enable</th>
+<th scope="col">Request</th>
+<th scope="col">Expected TON.ET in ms</th>
+<th scope="col">Expected lamp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2099</td>
+<td>1</td>
+<td>1</td>
+<td>1999</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2100</td>
+<td>1</td>
+<td>1</td>
+<td>2000</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2300</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2500</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3300</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>3600</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>5599</td>
+<td>1</td>
+<td>1</td>
+<td>1999</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>5600</td>
+<td>1</td>
+<td>1</td>
+<td>2000</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Explain why re-enabling while Request is still true starts a fresh
+delay. An optional extension requires a fresh request after Enable
+returns. Treat that as a new specification and test it with the
+held-request case.</p>
+<p>The existing Contactor Start/Stop Lab is a separate holding-logic
+comparison. Start then release, switch control power off then back on,
+and observe that the virtual coil stays off. Repeat while Start remains
+held and observe the model energizes again when power returns. Compare
+an output that follows a held level with one that requires a new event.
+This is a logic exercise for a virtual lamp and coil. <a
+href="https://content.helpme-codesys.com/en/libs/Standard/Current/Timer/TON.html">CODESYS
+on-delay timer</a> · <a
+href="https://circuitscope.pages.dev/electro/contactor/">Contactor
+Start/Stop Lab</a> · <a
+href="https://circuitscope.pages.dev/components/plc/">PLC component
+profile</a></p>
+<h2 id="open-ended-project-and-practical-record">Open-ended project and
+practical record</h2>
+<p>Use a virtual inspection-station indicator with a delayed ready lamp.
+Define input conditions, record normal and interrupted timing traces,
+and give one adverse-input test where Request stays held across a reset.
+Include an I/O table, ladder screenshot, expected and observed sequence,
+and one finding about the timing. The course reserves the open-ended
+project for continuous internal evaluation and calls for a separate
+report. Follow the instructor’s group and project requirements.</p>
+<p>Record four items for each lab exercise: the waveform or signal
+names, the numerical evidence, the conclusion allowed by the evidence,
+and the unresolved question. Keep recorded observations separate from
+simulated predictions.</p>
+<h3 id="malayalam-study-prompts">Malayalam study prompts</h3>
+<div lang="ml">
+<ul>
+<li>പൂജ്യ കടക്കലിൽ നിന്ന് ട്രിഗർ പൾസിലേക്കുള്ള സമയം രേഖപ്പെടുത്തി ഫയറിങ് ആംഗിൾ
+കണ്ടെത്തുക.</li>
+<li>ഒരേ കാലയളവിൽ ശരാശരി മൂല്യവും RMS മൂല്യവും കണക്കാക്കുക.</li>
+<li>PLC സിമുലേറ്ററിൽ ഇൻപുട്ട് മാറുമ്പോൾ സമയം വീണ്ടും തുടങ്ങുന്നുണ്ടോ എന്ന്
+രേഖപ്പെടുത്തുക.</li>
+</ul>
+</div>
+<footer class="no-print"><a href="/revision-2021/electronics-engineering.html">Electronics Engineering</a> · <a href="/revision-2021/electronics-and-communication.html">Electronics and Communication Engineering</a></footer>
+</main>
+<!-- Shared full-screen lesson standard -->
+  <script src="/assets/js/lesson-navigation-fix.js?v=20260819-ask-context1" defer></script>
+</body>
+</html>
