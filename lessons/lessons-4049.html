@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4049 Python Programming Lab | Revision 2021 | POLY PMNA</title>
+<meta name="description" content="Revision 2021 Python Programming Lab practice: Python input and output, conditions, loops, functions and CSV files.">
+<meta name="course-code" content="4049">
+<meta name="course-title" content="Python Programming Lab">
+<meta name="curriculum" content="REV2021">
+<link rel="canonical" href="https://polypmna.dpdns.org/lessons/lessons-4049.html">
+<link rel="icon" type="image/svg+xml" href="/assets/media/poly-pmna-favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{color-scheme:light;--ink:#17233b;--muted:#435675;--line:#c9d6e9;--accent:#154e9c;--wash:#edf5ff}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font:1rem/1.64 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:53rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header,section{padding:clamp(1rem,4vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:1rem;margin:0 0 1rem}
+h1,h2,h3{line-height:1.2;margin:.72em 0 .45em}h1{font-size:clamp(2rem,6vw,3.3rem);margin-top:.2em}p{margin:.65rem 0}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:.7rem 0 0;padding:0}nav a{display:inline-block;padding:.35rem .2rem}
+.kicker{font-weight:700;letter-spacing:.055em;color:var(--accent)}.muted{color:var(--muted)}.example{background:var(--wash);border-inline-start:4px solid var(--accent);padding:.75rem 1rem;margin:1rem 0}details{padding:.6rem 0}summary{font-weight:650;cursor:pointer}code{font:inherit;font-family:ui-monospace,monospace}li+li{margin-top:.25rem}
+@media print{.no-print{display:none}body{background:white}main{max-width:none;padding:0}nav{display:none}header,section{border:0;padding:0;margin:0 0 1rem}h2,h3{break-after:avoid}.example{break-inside:avoid}details::details-content{content-visibility:visible}}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}td,th{padding:.4rem;border:1px solid var(--line);overflow-wrap:anywhere;text-align:left}thead{background:var(--wash)}[lang=ml]{font-family:"Noto Sans Malayalam",system-ui,sans-serif}@media print{tr{break-inside:avoid}}
+
+pre {white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; border-radius:.5rem; background:#edf5ff; color:#17233b;}
+code{font-family:ui-monospace,monospace} nav ul{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;padding-left:1rem}
+</style>
+<script type="application/ld+json" data-poly-structured-data>{"@context":"https://schema.org","@type":"LearningResource","name":"4049 Python Programming Lab | Revision 2021 | POLY PMNA","url":"https://polypmna.dpdns.org/lessons/lessons-4049.html","description":"Revision 2021 Python Programming Lab practice: Python input and output, conditions, loops, functions and CSV files.","isPartOf":{"@type":"WebSite","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"publisher":{"@type":"Organization","name":"POLY PMNA","url":"https://polypmna.dpdns.org/"},"inLanguage":["en","ml"],"learningResourceType":"Course handbook","educationalLevel":"Diploma","audience":{"@type":"EducationalAudience","educationalRole":"student"},"identifier":"4049"}</script>
+</head>
+<body>
+<main id="main-content">
+<header><p class="kicker">POLY PMNA · REVISION 2021 · 4049</p>
+<h1>Python Programming Lab</h1>
+<p>Semester 4 · Programme Core laboratory · No credits · 45 periods.</p>
+<p>This original companion is for the Revision 2021 Electronics Engineering and Electronics and Communication Engineering syllabus. It is separate from the <a href="/revision-2026-content/lessons/lessons-4049.html">Revision 2026 lesson</a> with the same course code.</p>
+<p><a href="https://gptcperumbavoor.ac.in/gptcpbvr/Syllabus/REV2021/4049.pdf">Official course outline</a> · <a href="https://gptckothamangalam.ac.in/syllabus.php?dept=4&amp;scheme=2">Electronics Engineering scheme</a></p>
+<nav aria-label="Lab sections"><ul><li><a href="#ohm">1. Standard I/O and resistance</a></li><li><a href="#bands">2. Conditional checks around a temperature band</a></li><li><a href="#loops">3. Generate a small measurement grid</a></li><li><a href="#functions">4. Average measurements with a function</a></li><li><a href="#files">5. Write and read a CSV lab log</a></li></ul></nav>
+<p>Before starting, open a Python 3 interpreter and check its version with <code>python3 --version</code> or <code>py -3 --version</code> on Windows. Save each example as a separate UTF-8 script. Run it from a practice directory using the same interpreter. The numbers below are illustrative; the exercises do not require energizing equipment.</p></header>
+<section id="ohm"><h2>1. Standard I/O and resistance</h2><p>CO1 · Read voltage and current as numbers; divide voltage by current to calculate resistance. Assume a steady DC reading, and reject zero or negative current rather than dividing by it.</p><pre><code data-example="ohm">voltage = float(input(&quot;Voltage (V): &quot;))
+current = float(input(&quot;Current (A): &quot;))
+if current &lt;= 0:
+    print(&quot;Current must be positive.&quot;)
+else:
+    print(f&quot;Resistance: {voltage / current:.1f} ohm&quot;)</code></pre><p><strong>Expected:</strong> With inputs 12 and 0.2: Resistance: 60.0 ohm. With inputs 12 and 0: Current must be positive.</p></section>
+<section id="bands"><h2>2. Conditional checks around a temperature band</h2><p>CO2 · Test both boundaries explicitly. The band includes 20 and 30 °C. These are practice values, not equipment settings.</p><pre><code data-example="bands">readings = [18, 20, 26, 30, 33]
+for value in readings:
+    if value &lt; 20:
+        status = &quot;below&quot;
+    elif value &gt; 30:
+        status = &quot;above&quot;
+    else:
+        status = &quot;in band&quot;
+    print(f&quot;{value}: {status}&quot;)</code></pre><p><strong>Expected:</strong> 18: below; 20: in band; 26: in band; 30: in band; 33: above.</p></section>
+<section id="loops"><h2>3. Generate a small measurement grid</h2><p>CO2 · Use nested loops to label rows and columns and a while loop for a bounded count. Python range excludes its stop value.</p><pre><code data-example="loops">row = 1
+while row &lt;= 2:
+    for col in range(1, 4):
+        print(f&quot;R{row}C{col}&quot;, end=&quot; &quot;)
+    print()
+    row += 1</code></pre><p><strong>Expected:</strong> First line: R1C1 R1C2 R1C3. Second line: R2C1 R2C2 R2C3.</p></section>
+<section id="functions"><h2>4. Average measurements with a function</h2><p>CO3 · Keep calculation separate from display. Returning None for an empty list distinguishes missing data from a genuine zero mean.</p><pre><code data-example="functions">def mean(values):
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+for sample in ([2, 4, 6], [], [0, 0]):
+    result = mean(sample)
+    print(&quot;No samples&quot; if result is None else f&quot;{result:.1f}&quot;)</code></pre><p><strong>Expected:</strong> Three lines: 4.0, No samples, 0.0.</p></section>
+<section id="files"><h2>5. Write and read a CSV lab log</h2><p>CO4 · Run inside a new practice folder. Exclusive create mode avoids overwriting an existing input file; rerun in a fresh folder. Use newlines and UTF-8 explicitly and keep numbers numeric when reading.</p><pre><code data-example="files">import csv
+from pathlib import Path
+
+path = Path(&quot;lab-readings.csv&quot;)
+with path.open(&quot;x&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as handle:
+    writer = csv.writer(handle)
+    writer.writerow([&quot;trial&quot;, &quot;voltage&quot;])
+    writer.writerows([(1, 4.8), (2, 5.0), (3, 5.2)])
+
+with path.open(newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as handle:
+    rows = csv.DictReader(handle)
+    values = [float(row[&quot;voltage&quot;]) for row in rows]
+
+print(f&quot;Mean: {sum(values) / len(values):.2f} V&quot;)</code></pre><p><strong>Expected:</strong> Mean: 5.00 V. The file has one header and three data rows.</p></section>
+<section><h2>Lab notebook and extensions</h2>
+<p>For each exercise, write down the aim, inputs, expected output, observed output and one boundary case. Try nonnumeric input in the first exercise, an empty list and a one-element list in the fourth, and a missing or malformed CSV in the fifth. As extensions, catch <code>ValueError</code> for a nonnumeric entry and decide how you would report an invalid row without quietly treating it as zero.</p>
+<h3>Malayalam study prompts</h3>
+<ul lang="ml"><li>കറന്റ് പൂജ്യമായാൽ ഭാഗിക്കാതെ സന്ദേശം നൽകുക.</li><li>പരിധിയിലെ രണ്ട് അറ്റങ്ങളും പ്രത്യേകം പരിശോധിക്കുക.</li><li>CSV ഫയലിൽ നിന്നുള്ള സംഖ്യകളുടെ ശരാശരി കണ്ടെത്തുക.</li></ul>
+</section>
+<footer class="no-print"><a href="/revision-2021/electronics-engineering.html">Electronics Engineering</a> · <a href="/revision-2021/electronics-and-communication.html">Electronics and Communication Engineering</a></footer>
+</main>
+  <!-- Shared full-screen lesson standard -->
+  <script src="/assets/js/lesson-navigation-fix.js?v=20260819-ask-context1" defer></script>
+</body>
+</html>
