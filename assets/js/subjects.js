@@ -75,7 +75,7 @@ const SUBJECTS = [
   { revision: "2021", code: "4042", name: "Linear Integrated Circuits", department: "Electronics Engineering", semester: "Semester 4", type: "Theory" },
   { revision: "2021", code: "4043", name: "Consumer Electronics", department: "Electronics Engineering", semester: "Semester 4", type: "Theory" },
   { revision: "2021", code: "4048", name: "Microcontroller Lab", department: "Electronics Engineering", semester: "Semester 4", type: "Lab" },
-  { revision: "2021", code: "4049", name: "Linear IC Lab", department: "Electronics Engineering", semester: "Semester 4", type: "Lab" },
+  { revision: "2021", code: "4049", name: "Python Programming Lab", department: "Electronics Engineering", semester: "Semester 4", type: "Lab" },
   { revision: "2021", code: "5041", name: "Embedded Systems", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
   { revision: "2021", code: "5042", name: "Communication Engineering", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
   { revision: "2021", code: "5043", name: "Industrial Electronics", department: "Electronics Engineering", semester: "Semester 5", type: "Theory" },
