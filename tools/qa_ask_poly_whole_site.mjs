@@ -25,6 +25,33 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
 
+  // Python's local static server does not provide the Vercel-only analytics runtime.
+  // Stub only this exact same-origin script in loopback QA, not on preview or production.
+  const base = new URL(BASE_URL);
+  if (["127.0.0.1", "localhost", "[::1]"].includes(base.hostname)) {
+    await page.route(
+      (url) => url.origin === base.origin && url.pathname === "/_vercel/speed-insights/script.js",
+      (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "/* local QA: no analytics */" })
+    );
+  }
+
+  // The grounding test already mocks the AI answer. Make its local readiness
+  // and analytics resources deterministic too; live endpoint QA is separate.
+  if (["127.0.0.1", "localhost", "[::1]"].includes(base.hostname)) {
+    const health = new Set([
+      "https://ask-poly-ai.nandakumarkdpm.workers.dev/health",
+      "https://hwobooljdvynsajtrvnk.supabase.co/functions/v1/ask-poly-proxy/health"
+    ]);
+    await page.route(
+      (url) => health.has(url.origin + url.pathname),
+      (route) => route.fulfill({ json: { ok: true, configured: true, providers: ["qa-stub"], model: "qa-grounding" } })
+    );
+    await page.route("https://cdn.vercel-insights.com/v1/script.js",
+      (route) => route.fulfill({ contentType: "application/javascript", body: "/* local QA: no analytics */" }));
+    await page.route("https://cdn.jsdelivr.net/npm/@vercel/speed-insights@1/dist/index.mjs",
+      (route) => route.fulfill({ contentType: "application/javascript", body: "export function injectSpeedInsights() {}" }));
+  }
+
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push({ text: message.text(), location: message.location() });
   });

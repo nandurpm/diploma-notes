@@ -18,6 +18,7 @@ except ImportError:  # GitHub Actions does not install optional parser packages.
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = "First Year / Common"
+POST_SEMESTER_TRAINING = "Post-semester training"
 PDF_MANIFEST = json.loads((ROOT / "assets/data/sitttr-pdf-links.json").read_text(encoding="utf-8"))
 PDF_BASE = PDF_MANIFEST["base"]
 PDF_LINKS = PDF_MANIFEST["links"].get("2021", {})
@@ -116,8 +117,14 @@ def parse_existing_pages() -> list[dict[str, str]]:
             parts = [part.strip() for part in meta.split("/") if part.strip()]
             if not code or not name or len(parts) < 2:
                 continue
-            semester = next((part for part in parts if re.match(r"^Semester\s+\d+", part, re.I)), "Semester 1")
-            semester_index = parts.index(semester) if semester in parts else max(0, len(parts) - 2)
+            # REV2021 rules §3.1 place Tool & Die IP301 after the six numbered semesters.
+            # Legacy fallback parsing could place an extra copy in Semester 1.
+            if code.upper() == "IP301" and len(parts) >= 3 and _department_slug(parts[0]) == "tool-die-engineering":
+                semester = POST_SEMESTER_TRAINING
+                semester_index = len(parts) - 2
+            else:
+                semester = next((part for part in parts if re.match(r"^Semester\s+\d+", part, re.I)), "Semester 1")
+                semester_index = parts.index(semester) if semester in parts else max(0, len(parts) - 2)
             subject_type = parts[semester_index + 1] if semester_index + 1 < len(parts) else "Theory"
             department_name = " / ".join(parts[:semester_index]) or department or COMMON
             records.append({

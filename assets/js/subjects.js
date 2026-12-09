@@ -1819,7 +1819,7 @@ const SUBJECTS = [
   { revision: "2021", code: "6117", name: "CAM & 3D Printing Lab", department: "Tool & Die Engineering", semester: "Semester 6", type: "Lab" },
   { revision: "2021", code: "6118", name: "Jigs & Fixture Lab", department: "Tool & Die Engineering", semester: "Semester 6", type: "Lab" },
   { revision: "2021", code: "6119", name: "Advanced Tooling Lab", department: "Tool & Die Engineering", semester: "Semester 6", type: "Lab" },
-  { revision: "2021", code: "IP301", name: "Inplant Training after sixth semester for one year 12 months after 6th semester exam", department: "Tool & Die Engineering", semester: "Semester", type: "Theory" },
+  { revision: "2021", code: "IP301", name: "Inplant Training after sixth semester for one year 12 months after 6th semester exam", department: "Tool & Die Engineering", semester: "Post-semester training", type: "Theory" },
 
   // Wood and Paper Technology
   { revision: "2021", code: "2021", name: "Engineering Mechanics", department: "Wood and Paper Technology", semester: "Semester 2", type: "Theory" },
