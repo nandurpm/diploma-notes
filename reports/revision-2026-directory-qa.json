@@ -2,8 +2,8 @@
   "page": "/revision-2026.html",
   "targetFlow": "Revision 2026 directory loads → search filters departments → clear restores all results → mobile menu opens",
   "status": "success",
-  "sourceCommit": "95e52b8e738fd4975cfb0ba97b9a57fe3f6c22e3",
-  "generatedAt": "2026-12-06T01:53:27.004Z",
+  "sourceCommit": "d51876119eaee9a85ffa039a06e25aad35c55ec3",
+  "generatedAt": "2026-12-09T02:58:28.958Z",
   "environment": {
     "browser": "Playwright Chromium",
     "browserPlugin": "not available; regular Playwright used",
@@ -163,8 +163,8 @@
     {
       "label": "desktop",
       "fileName": "revision-2026-directory-desktop.png",
-      "bytes": 4209598,
-      "sha256": "3846d8b7c330682cb636e9834a5f1d64e38085f2445c81feeaa5467bd83cb954",
+      "bytes": 4209608,
+      "sha256": "40a7aa0f66deba610b0e697f7c238a61eebd08635603d67fa9bd2d864e7f6d11",
       "viewport": {
         "width": 1440,
         "height": 1000
