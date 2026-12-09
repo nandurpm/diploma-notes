@@ -7609,6 +7609,13 @@
       "subjectName": "Industrial Automation Lab",
       "revision": "REV2021",
       "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=5048#subject-5048"
+    },
+    "REV2021:4049:lessons/lessons-4049.html": {
+      "messageId": "projects/poly-pmna/messages/-3016038346751134697",
+      "subjectCode": "4049",
+      "subjectName": "Python Programming Lab",
+      "revision": "REV2021",
+      "url": "https://polypmna.dpdns.org/lessons.html?revision=2021&code=4049#subject-4049"
     }
   }
 }
