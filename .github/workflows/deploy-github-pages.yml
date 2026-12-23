@@ -47,6 +47,8 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: _site
+          # build_public_site.py allowlists all hidden public output.
+          include-hidden-files: true
 
   deploy:
     environment:
