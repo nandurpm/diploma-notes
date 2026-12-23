@@ -44,6 +44,10 @@ PUBLIC_PDF_CATALOGUES = {
     "docs/pdf-archive/manifests/notes-2026.json",
 }
 
+# GitHub Pages upload must include the well-known Android association and
+# .nojekyll, but no other dotfiles. Fail closed for any new hidden output.
+PUBLIC_HIDDEN_FILES = {".well-known/assetlinks.json", ".nojekyll"}
+
 # Critical files that must exist for a successful deployment
 REQUIRED = {
     "index.html", "revision-2026.html", "revision-2021.html", "ask-poly.html",
@@ -52,6 +56,7 @@ REQUIRED = {
 }
 
 REQUIRED.update(PUBLIC_PDF_CATALOGUES)
+REQUIRED.add(".well-known/assetlinks.json")
 
 INDEPENDENCE_CSS_TAG = '<link rel="stylesheet" href="/assets/css/independence-day-theme.css?v=annual-tricolour-circuit-2">'
 INDEPENDENCE_JS_TAG = '<script defer src="/assets/js/independence-day-theme.js?v=annual-tricolour-circuit-2"></script>'
@@ -163,8 +168,10 @@ def should_copy(relative: str) -> bool:
         return False
     if relative in PUBLIC_PDF_CATALOGUES:
         return True
-    # Skip excluded directories and hidden files
-    if path.parts[0] in EXCLUDED_ROOTS or path.name.startswith("."):
+    # Dotfiles are excluded unless intentionally public and allowlisted.
+    if any(part.startswith(".") for part in path.parts):
+        return relative in PUBLIC_HIDDEN_FILES
+    if path.parts[0] in EXCLUDED_ROOTS:
         return False
     # Skip source files unless explicitly required
     if path.suffix.lower() in SOURCE_SUFFIXES and relative not in EXPLICIT:
@@ -213,6 +220,10 @@ def build(target: Path, optimize: bool) -> None:
             ["python", str(ROOT / "tools/optimize_public_build.py"), "--root", str(target)],
             cwd=ROOT,
         )
+    hidden = {p.relative_to(target).as_posix() for p in target.rglob("*")
+              if p.is_file() and any(part.startswith(".") for part in p.relative_to(target).parts)}
+    if hidden != PUBLIC_HIDDEN_FILES:
+        raise ValueError(f"Unexpected public hidden files: {sorted(hidden ^ PUBLIC_HIDDEN_FILES)}")
     print(f"Prepared {copied} tracked public files in {target} (optimize={optimize}).")
 
 

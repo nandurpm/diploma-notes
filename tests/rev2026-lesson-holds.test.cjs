@@ -70,6 +70,39 @@ test("old bookmarks and print URLs for wrong source files show a review notice",
     const source = read(href(code).slice(1));
     assert(source.includes("<h1>"+title+"</h1>"));
     assert.match(source,/under review/);
-    assert.doesNotMatch(source, /<script|window\.print|Computer Organisation|Digital Computer Fundamentals/);
+    // Shared lesson validators require the navigation runtime, even for
+    // withheld pages; the runtime must return before navigation/printing.
+    assert.match(source, /<html\b[^>]*data-lesson-under-review(?:\s|>)/);
+    const scriptTags = [...source.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([tag]) => tag);
+    assert.equal(scriptTags.length, (source.match(/<script\b/gi) || []).length);
+    for (const tag of scriptTags) {
+      assert.match(tag, /^<script src="\/assets\/js\/lesson-navigation-fix\.js\?v=[^"]+" defer><\/script>$/);
+    }
+    assert.doesNotMatch(source, /window\.print|autoPrintNotes|Computer Organisation|Digital Computer Fundamentals/);
+  }
+});
+
+
+test("the actual shared lesson runtime exits before print or navigation work for each currently held page", () => {
+  for (const code of held) {
+    let markerChecked = false;
+    const ctx = vm.createContext({
+      document: {
+        documentElement: {
+          hasAttribute(name) {
+            assert.equal(name, "data-lesson-under-review");
+            markerChecked = true;
+            return true;
+          },
+        },
+      },
+      // The separate 2131-only enhancement loader checks the path,
+      // but neither runtime may access window, DOM methods or print hooks.
+      location: Object.freeze({ pathname: href(code), search: "?autoPrintNotes=1" }),
+      get window() { throw new Error("held page must not access window"); },
+      addEventListener() { throw new Error("held page must not register events"); },
+    });
+    vm.runInContext(read("assets/js/lesson-navigation-fix.js"), ctx);
+    assert(markerChecked);
   }
 });
