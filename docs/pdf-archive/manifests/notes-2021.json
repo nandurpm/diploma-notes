@@ -408,11 +408,12 @@
       "title": "Communication Skills in English Lab (2008) | REV2021 Handbook | POLY PMNA",
       "revision": "2021",
       "version": "v1",
-      "status": "missing",
+      "status": "published",
       "bytes": 254726,
       "sha256": "1819f8eacce5720df7a8b1f934974f5e028458efa5931732e6f1a0264bd11ccb",
       "pages": 5,
-      "source": "lessons/lessons-2008_REV2021.html"
+      "source": "lessons/lessons-2008_REV2021.html",
+      "pdfUrl": "https://raw.githubusercontent.com/nandurpm/poly-pmna-pdf-files/main/notes/2021/2008_REV2021/v1/2008_REV2021.pdf"
     },
     {
       "code": "2009",
@@ -431,11 +432,12 @@
       "title": "Engineering Workshop Practice (2009) | REV2021 Handbook | POLY PMNA",
       "revision": "2021",
       "version": "v1",
-      "status": "missing",
+      "status": "published",
       "bytes": 349434,
       "sha256": "1ad2de34137176c81e3c613b1d8af4965d5e8dcc6f93fb1153b5e0e954841bc2",
       "pages": 6,
-      "source": "lessons/lessons-2009_REV2021.html"
+      "source": "lessons/lessons-2009_REV2021.html",
+      "pdfUrl": "https://raw.githubusercontent.com/nandurpm/poly-pmna-pdf-files/main/notes/2021/2009_REV2021/v1/2009_REV2021.pdf"
     },
     {
       "code": "2011",
@@ -1018,11 +1020,12 @@
       "title": "DC Machines Lab (3036) | REV2021 Handbook | POLY PMNA",
       "revision": "2021",
       "version": "v1",
-      "status": "missing",
+      "status": "published",
       "bytes": 318683,
       "sha256": "8e5feec46dadc6fd68c4168fd9e8ee1d5d7100260b88ee3fce0287a8d4ac50fc",
       "pages": 6,
-      "source": "lessons/lessons-3036_REV2021.html"
+      "source": "lessons/lessons-3036_REV2021.html",
+      "pdfUrl": "https://raw.githubusercontent.com/nandurpm/poly-pmna-pdf-files/main/notes/2021/3036_REV2021/v1/3036_REV2021.pdf"
     },
     {
       "code": "3041",
