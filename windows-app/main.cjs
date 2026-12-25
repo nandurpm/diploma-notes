@@ -18,6 +18,7 @@ function isAllowedNavigation(url) {
   }
 }
 
+// openExternalSafely: only https/mailto URLs from web content reach the OS handler.
 function openExternalSafely(url) {
   try {
     const parsed = new URL(url);
