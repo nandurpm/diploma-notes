@@ -2,5 +2,5 @@
   "name": "poly-pmna-browser-regressions",
   "private": true,
   "scripts": {"test": "playwright test"},
-  "devDependencies": {"@playwright/test": "1.63.0"}
+  "devDependencies": {"@playwright/test": "1.66.1"}
 }
