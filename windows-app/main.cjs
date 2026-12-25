@@ -18,6 +18,18 @@ function isAllowedNavigation(url) {
   }
 }
 
+// openExternalSafely: only https/mailto URLs from web content reach the OS handler.
+function openExternalSafely(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+      shell.openExternal(url);
+    }
+  } catch {
+    // Ignore malformed URLs from web content.
+  }
+}
+
 function createWindow() {
   const window = new BrowserWindow({
     width: 1280,
@@ -39,14 +51,14 @@ function createWindow() {
     if (isAllowedNavigation(url)) {
       return { action: 'allow' };
     }
-    shell.openExternal(url);
+    openExternalSafely(url);
     return { action: 'deny' };
   });
 
   window.webContents.on('will-navigate', (event, url) => {
     if (!isAllowedNavigation(url)) {
       event.preventDefault();
-      shell.openExternal(url);
+      openExternalSafely(url);
     }
   });
 
