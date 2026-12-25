@@ -11,11 +11,11 @@
     "dist": "electron-builder --win portable"
   },
   "dependencies": {
-    "electron-updater": "^6.3.9"
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
     "electron": "^42.11.16",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "org.diplomanotes.polypmna.windows",
